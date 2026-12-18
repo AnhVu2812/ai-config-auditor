@@ -1,0 +1,110 @@
+# Luật bổ sung ngoài CIS (06/12/2026, helper 1.4.0): các đường leo thang đặc quyền và lộ dữ liệu mà
+# CIS Benchmark / Wazuh SCA không kiểm tra. Cấu trúc rule: xem 00-ruleset.yaml.
+rules:
+  - id: PRIV-003
+    title: Dịch vụ systemd chạy bằng root không dùng tệp mà người khác sửa được
+    category: privilege
+    severity: high
+    likelihood: 2
+    impact: 4
+    description: Một dịch vụ đang bật chạy với quyền root có chương trình ExecStart, unit file hoặc thư mục chứa chúng mà tài khoản không phải root ghi được.
+    rationale: >
+      Ai sửa được chương trình hay unit file thì chạy được lệnh bất kỳ với quyền root ở lần dịch vụ khởi động lại
+      (hoặc khi máy khởi động): cùng kiểu leo thang như cron (PRIV-002) nhưng bền vững hơn.
+    applies_to:
+      requires: [systemd.collected]
+    check: {fact: systemd.root_writable_exec, op: empty}
+    remediation:
+      summary: Đưa chương trình và unit file về root:root, quyền 755/644; hoặc chạy dịch vụ bằng tài khoản riêng (User=).
+      commands: |
+        sudo chown root:root <tệp> && sudo chmod 755 <tệp>
+        sudo systemctl daemon-reload
+      verify: systemctl show -p User -p ExecStart -p FragmentPath <dịch_vụ>
+    references:
+      attack: [T1543.002, T1574.010]
+
+  - id: FS-005
+    title: Không có chương trình mang file capability nguy hiểm
+    category: filesystem
+    severity: high
+    likelihood: 2
+    impact: 4
+    description: Có tệp thực thi được gán capability như cap_setuid, cap_sys_admin, cap_dac_override… (tương đương một phần quyền root).
+    rationale: >
+      File capability là "SUID chia nhỏ" và không hiện khi tìm SUID. Ví dụ python3 có cap_setuid thì người dùng thường
+      gọi os.setuid(0) là thành root.
+    applies_to:
+      requires: [files.caps_collected]
+    check: {fact: files.dangerous_caps, op: empty}
+    remediation:
+      summary: Gỡ capability không cần thiết.
+      commands: |
+        sudo setcap -r <tệp>
+      verify: sudo getcap -r /usr /opt /usr/local 2>/dev/null
+    references:
+      attack: [T1548.001]
+
+  - id: ACC-004
+    title: Không có tài khoản trong nhóm tương đương root (docker, lxd, libvirt, disk)
+    category: accounts
+    severity: high
+    likelihood: 2
+    impact: 4
+    description: Có tài khoản thuộc nhóm cho phép chiếm quyền root mà không cần sudo (docker/lxd/libvirt khi công cụ đang được cài, hoặc nhóm disk).
+    rationale: >
+      Thành viên nhóm docker chỉ cần chạy "docker run -v /:/host" là đọc/ghi toàn bộ hệ thống tệp với quyền root;
+      lxd tương tự; nhóm disk đọc trực tiếp thiết bị đĩa. Quyền này không hiện trong sudoers nên hay bị bỏ sót khi rà soát.
+    applies_to:
+      requires: [accounts.priv_groups_collected]
+    check: {fact: accounts.root_equivalent_members, op: empty}
+    evidence: [accounts.priv_group_members]
+    remediation:
+      summary: Gỡ tài khoản khỏi nhóm; người cần dùng docker/lxd thì cấp qua sudo có ghi log.
+      commands: |
+        sudo gpasswd -d <tài_khoản> <nhóm>
+      verify: getent group docker lxd libvirt disk
+    references:
+      attack: [T1611, T1068]
+
+  - id: WEB-003
+    title: Thư mục web không chứa mã nguồn, bản sao lưu hay tệp bí mật
+    category: web
+    severity: high
+    likelihood: 3
+    impact: 3
+    description: Trong thư mục web (root của nginx, /var/www, /srv) có .git, tệp sao lưu (.bak, .old, .zip, .sql), .env, khoá riêng…
+    rationale: >
+      Tệp nằm trong thư mục web có thể bị tải thẳng qua HTTP: .git lộ toàn bộ mã nguồn và lịch sử (thường có mật khẩu),
+      tệp .sql/.bak lộ dữ liệu, .env lộ thông tin kết nối CSDL/API.
+    applies_to:
+      requires: [web.exposed_collected]
+    check: {fact: web.sensitive_files_in_webroot, op: empty}
+    remediation:
+      summary: Chuyển các tệp này ra ngoài thư mục web; chặn truy cập tệp ẩn và đuôi sao lưu trong nginx.
+      commands: |
+        sudo mv <tệp> /root/backup/
+        # nginx: location ~ /\.(git|env|svn) { deny all; }
+      verify: curl -s -o /dev/null -w '%{http_code}' http://<máy>/.git/HEAD
+    references:
+      attack: [T1213, T1552.001]
+
+  - id: SSH-008
+    title: Thư mục .ssh và authorized_keys chỉ chủ sở hữu được ghi
+    category: remote_access
+    severity: high
+    likelihood: 2
+    impact: 4
+    description: Thư mục home, ~/.ssh hoặc authorized_keys của một tài khoản cho người khác ghi, hoặc thuộc sở hữu của tài khoản khác.
+    rationale: >
+      Ai ghi được authorized_keys thì thêm khoá của mình và đăng nhập thẳng bằng tài khoản đó (kể cả tài khoản quản trị).
+      sshd StrictModes chặn một phần trường hợp nhưng không phủ thư mục do tài khoản khác sở hữu.
+    applies_to:
+      requires: [ssh.keys_collected]
+    check: {fact: ssh.key_files_bad_perms, op: empty}
+    remediation:
+      summary: Trả quyền đúng chuẩn cho home (≤755), ~/.ssh (700) và authorized_keys (600), chủ sở hữu là đúng tài khoản.
+      commands: |
+        sudo chown -R <user>: /home/<user>/.ssh && sudo chmod 700 /home/<user>/.ssh && sudo chmod 600 /home/<user>/.ssh/authorized_keys
+      verify: stat -c '%a %U %n' /home/*/.ssh /home/*/.ssh/authorized_keys
+    references:
+      attack: [T1098.004]

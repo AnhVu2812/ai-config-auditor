@@ -1,0 +1,151 @@
+rules:
+  - id: OS-001
+    title: Hệ điều hành còn trong vòng đời hỗ trợ
+    category: os
+    severity: high
+    likelihood: 2
+    impact: 3
+    description: Phiên bản hệ điều hành không nằm trong danh sách được hỗ trợ (policy.supported_os).
+    rationale: Hệ điều hành hết hỗ trợ không còn nhận bản vá bảo mật; mọi lỗ hổng mới đều bị bỏ ngỏ vĩnh viễn.
+    check: {fact: os.supported, op: is_true}
+    evidence: [os.pretty_name, os.kernel]
+    remediation:
+      summary: Nâng cấp lên bản LTS còn hỗ trợ.
+      commands: |
+        sudo do-release-upgrade
+      verify: cat /etc/os-release
+    references:
+      cis: Ensure the operating system is a supported release
+      attack: [T1068, T1190]
+
+  - id: FS-002
+    title: Không có file ai cũng ghi được trong /etc
+    category: filesystem
+    severity: medium
+    likelihood: 2
+    impact: 3
+    description: Có file cấu hình trong /etc mà mọi người dùng đều sửa được.
+    rationale: File cấu hình ghi được bởi mọi người cho phép người dùng thường thay đổi hành vi dịch vụ chạy quyền root.
+    check: {fact: files.world_writable_etc, op: empty}
+    remediation:
+      summary: Gỡ quyền ghi cho "others".
+      commands: |
+        sudo chmod o-w <file>
+      verify: sudo find /etc -xdev -type f -perm -0002
+    references:
+      cis: Ensure world writable files and directories are secured
+
+  - id: PKG-001
+    title: Không còn bản cập nhật bảo mật chưa cài
+    category: patching
+    severity: medium
+    likelihood: 2
+    impact: 3
+    description: Có gói phần mềm còn bản vá bảo mật (từ kho -security) chưa được cài.
+    rationale: Lỗ hổng đã có bản vá thường cũng đã có mã khai thác công khai; khoảng thời gian chưa vá là cửa sổ tấn công.
+    applies_to:
+      requires: [packages.apt_present]
+    check: {fact: packages.security_upgradable_count, op: eq, value: 0}
+    evidence: [packages.security_upgradable, packages.apt_lists_age_days]
+    remediation:
+      summary: Cài các bản cập nhật bảo mật.
+      commands: |
+        sudo apt-get update
+        sudo apt-get upgrade -y
+      verify: apt list --upgradable 2>/dev/null | grep -- -security || echo "Đã cập nhật đủ"
+      caution: >
+        Kết quả phụ thuộc chỉ mục apt trên máy đích (auditor không chạy apt update vì đó là thao tác ghi).
+        Xem bằng chứng packages.apt_lists_age_days để biết độ mới của dữ liệu.
+    references:
+      cis: Ensure updates, patches, and additional security software are installed
+      attack: [T1190, T1068]
+
+  - id: PKG-002
+    title: Tự động cài bản vá bảo mật (unattended-upgrades) được bật
+    category: patching
+    severity: low
+    likelihood: 1
+    impact: 2
+    description: unattended-upgrades chưa cài hoặc chưa bật.
+    rationale: Vá tự động rút ngắn cửa sổ tấn công giữa lúc công bố bản vá và lúc quản trị viên kịp xử lý.
+    applies_to:
+      requires: [packages.apt_present]
+    check: {fact: packages.unattended_upgrades_enabled, op: is_true}
+    evidence: [packages.unattended_detail]
+    remediation:
+      summary: Cài và bật unattended-upgrades.
+      commands: |
+        sudo apt-get install -y unattended-upgrades
+        sudo dpkg-reconfigure -f noninteractive unattended-upgrades
+      verify: cat /etc/apt/apt.conf.d/20auto-upgrades
+    references:
+      attack: [T1190]
+
+  # --- Bổ sung 1.2.0 (06/12/2026): sau thử nghiệm mù, bắt lỗi leo thang đặc quyền ngoài CIS ---
+  - id: FS-003
+    title: Không có file SUID/SGID bất thường
+    category: filesystem
+    severity: high
+    likelihood: 2
+    impact: 4
+    description: Có file mang bit SUID/SGID ngoài danh sách mặc định của Ubuntu, hoặc là chương trình leo thang được (GTFOBins).
+    rationale: >
+      Bit SUID cho chương trình chạy với quyền chủ sở hữu (thường là root). Với các chương trình như find, vim,
+      python, bash…, người dùng thường chỉ cần một lệnh là có shell root.
+    applies_to:
+      requires: [files.suid_collected]
+    check: {fact: files.suid_unexpected, op: empty}
+    evidence: [files.suid_all_count]
+    remediation:
+      summary: Gỡ bit SUID/SGID khỏi chương trình không cần nó; nếu cần thật thì bổ sung vào danh sách ngoại lệ có lý do.
+      commands: |
+        sudo chmod u-s,g-s <file>
+      verify: sudo find / -xdev -type f -perm /6000 -printf '%m %u %p\n'
+    references:
+      cis: Audit SUID/SGID executables (CIS 7.1.x, mục thủ công)
+      attack: [T1548.001]
+
+  - id: FS-004
+    title: Khoá riêng và tệp chứa bí mật không cho mọi người đọc
+    category: filesystem
+    severity: high
+    likelihood: 2
+    impact: 4
+    description: Có khoá riêng (SSH/TLS) hoặc tệp bí mật (.env, .pgpass, credentials…) mà mọi tài khoản trên máy đều đọc được.
+    rationale: >
+      Bất kỳ tài khoản dịch vụ nào bị chiếm (vd www-data qua lỗ hổng web) cũng đọc được khoá và mật khẩu,
+      từ đó đăng nhập sang máy khác hoặc vào cơ sở dữ liệu.
+    applies_to:
+      requires: [files.secrets_collected]
+    check: {fact: files.secrets_world_readable, op: empty}
+    remediation:
+      summary: Chỉ chủ sở hữu (và nhóm dịch vụ cần thiết) được đọc; xoay vòng khoá/mật khẩu đã lộ.
+      commands: |
+        sudo chmod 600 <file>          # hoặc 640 với nhóm dịch vụ
+        sudo chown <chủ_sở_hữu>: <file>
+      verify: sudo find /opt /srv /var/www /home /etc -xdev -type f -perm -0004 -name '*.env' -o -name '*_ed25519'
+      caution: Khoá/mật khẩu đã từng đọc được bởi mọi người cần được thay mới, không chỉ sửa quyền.
+    references:
+      attack: [T1552.001, T1552.004]
+
+  - id: PRIV-002
+    title: Tác vụ cron chạy bằng root không gọi tệp mà người khác sửa được
+    category: privilege
+    severity: high
+    likelihood: 2
+    impact: 4
+    description: Một tác vụ cron chạy với quyền root gọi tệp (hoặc nằm trong thư mục) mà tài khoản không phải root ghi được.
+    rationale: >
+      Ai sửa được script thì chạy được lệnh bất kỳ với quyền root ở lần cron chạy kế tiếp: đây là đường leo
+      thang đặc quyền phổ biến từ tài khoản dịch vụ (vd www-data) lên root.
+    applies_to:
+      requires: [cron.collected]
+    check: {fact: cron.root_writable_targets, op: empty}
+    evidence: [cron.root_targets_count]
+    remediation:
+      summary: Chuyển script về root:root quyền 755 (thư mục cũng vậy), hoặc chạy tác vụ bằng đúng tài khoản dịch vụ thay vì root.
+      commands: |
+        sudo chown root:root <script> && sudo chmod 755 <script>
+      verify: sudo stat -c '%a %U:%G %n' <script>
+    references:
+      attack: [T1053.003]

@@ -1,0 +1,121 @@
+# Bộ rule cho máy trạm/máy chủ Windows (Windows 10/11, Server 2019+).
+# Facts do helper collect.ps1 thu thập: TRẠNG THÁI HIỆU LỰC (Get-SmbServerConfiguration,
+# Get-NetFirewallProfile, nhóm Administrators...), không phải khóa Group Policy.
+# Cấu trúc rule giống rules/linux (xem rules/linux/00-ruleset.yaml).
+rules:
+  - id: WIN-005
+    title: Nhóm Administrators chỉ gồm tài khoản được phê duyệt
+    category: accounts
+    severity: high
+    likelihood: 2
+    impact: 4
+    applies_to: {os_family: [windows]}
+    description: Nhóm Administrators cục bộ có tài khoản đang hoạt động nằm ngoài danh sách được phê duyệt.
+    rationale: >
+      Tài khoản quản trị phụ (helpdesk, test...) thường dùng mật khẩu yếu/chung và ít được theo dõi;
+      chiếm được nó là có toàn quyền trên máy và có thể dùng lại thông tin xác thực để di chuyển ngang.
+    check: {fact: win.accounts.unapproved_admins, op: empty}
+    evidence: [win.accounts.admins, win.accounts.approved_admins, win.accounts.enabled_users]
+    remediation:
+      summary: Gỡ tài khoản khỏi nhóm Administrators, vô hiệu hoá nếu không dùng; nếu cần thì thêm vào danh sách phê duyệt (policy.windows_approved_admins).
+      commands: |
+        Remove-LocalGroupMember -SID S-1-5-32-544 -Member <user>
+        Disable-LocalUser -Name <user>
+      verify: >-
+        Get-LocalGroupMember -SID S-1-5-32-544
+    references:
+      cis: Ensure only approved accounts are members of the local Administrators group
+      attack: [T1078.003, T1098]
+
+  # --- 15/12/2026: đường leo thang đặc quyền ngoài CIS (cùng loại với PRIV-003, FS-005 bên Linux) ---
+  - id: WIN-012
+    title: Dịch vụ chạy quyền cao không có đường dẫn chương trình chưa đặt trong ngoặc kép
+    category: privilege
+    severity: medium
+    likelihood: 2
+    impact: 3
+    applies_to: {os_family: [windows]}
+    description: Dịch vụ chạy bằng LocalSystem/LocalService/NetworkService có đường dẫn chương trình chứa khoảng trắng mà không đặt trong ngoặc kép.
+    rationale: >
+      Windows thử lần lượt từng đoạn trước khoảng trắng (C:\Program.exe, C:\Program Files\My.exe...). Nếu người dùng thường
+      ghi được vào một thư mục trên đường đi, họ đặt chương trình của mình vào đó và được chạy với quyền SYSTEM khi dịch vụ khởi động.
+    check: {fact: win.privesc.unquoted_services, op: empty}
+    evidence: [win.privesc.unquoted_services, win.privesc.checked]
+    remediation:
+      summary: Đặt đường dẫn ImagePath của dịch vụ trong ngoặc kép.
+      commands: |
+        sc.exe qc <tên dịch vụ>
+        sc.exe config <tên dịch vụ> binPath= "\"C:\Program Files\Ứng dụng\app.exe\" <tham số>"
+      verify: >-
+        Get-CimInstance Win32_Service | Where-Object { $_.PathName -notmatch '^"' -and $_.PathName -match ' ' } | Select Name, PathName
+    references:
+      attack: [T1574.009]
+
+  - id: WIN-013
+    title: Chương trình của dịch vụ chạy quyền cao không bị người dùng thường sửa được
+    category: privilege
+    severity: high
+    likelihood: 3
+    impact: 4
+    applies_to: {os_family: [windows]}
+    description: Tệp chương trình hoặc thư mục chứa nó của một dịch vụ chạy quyền cao cho phép Everyone, Authenticated Users hoặc Users ghi.
+    rationale: >
+      Người dùng thường thay tệp chương trình (hoặc thả DLL vào thư mục) là được chạy mã với quyền SYSTEM ở lần dịch vụ khởi động
+      lại. Đây là đường leo thang cục bộ phổ biến; bộ CIS Windows không kiểm tra quyền tệp của phần mềm bên thứ ba.
+    check: {fact: win.privesc.writable_services, op: empty}
+    evidence: [win.privesc.writable_services, win.privesc.checked]
+    remediation:
+      summary: Gỡ quyền ghi của nhóm rộng trên tệp chương trình và thư mục, chỉ để Administrators và SYSTEM ghi.
+      commands: |
+        icacls "<thư mục>" /remove:g "Users" "Authenticated Users" "Everyone"
+        icacls "<thư mục>" /inheritance:r /grant:r "Administrators:(OI)(CI)F" "SYSTEM:(OI)(CI)F" "Users:(OI)(CI)RX"
+      verify: >-
+        icacls "<tệp chương trình>"
+    references:
+      attack: [T1574.010, T1543.003]
+
+  - id: WIN-014
+    title: Tác vụ định kỳ chạy quyền cao không dùng chương trình người dùng thường sửa được
+    category: privilege
+    severity: high
+    likelihood: 3
+    impact: 4
+    applies_to: {os_family: [windows]}
+    description: Tác vụ trong Task Scheduler (ngoài nhóm \Microsoft\) chạy bằng SYSTEM hoặc quyền cao nhất gọi chương trình mà nhóm rộng ghi được.
+    rationale: >
+      Tương tự cron chạy bằng root bên Linux: sửa chương trình là được chạy mã với quyền SYSTEM ở lần chạy kế tiếp của tác vụ,
+      và cũng là cách duy trì truy cập khó bị để ý.
+    check: {fact: win.privesc.writable_tasks, op: empty}
+    evidence: [win.privesc.writable_tasks, win.privesc.checked]
+    remediation:
+      summary: Sửa quyền tệp chương trình của tác vụ, hoặc cho tác vụ chạy bằng tài khoản ít quyền hơn.
+      commands: |
+        Get-ScheduledTask | Where-Object { $_.TaskPath -notlike '\Microsoft\*' } | Select TaskPath, TaskName, @{n='Exe';e={$_.Actions.Execute}}
+        icacls "<tệp chương trình>" /remove:g "Users" "Authenticated Users" "Everyone"
+      verify: >-
+        icacls "<tệp chương trình>"
+    references:
+      attack: [T1053.005, T1574.010]
+
+  - id: WIN-015
+    title: Không còn tệp cài đặt tự động chứa mật khẩu
+    category: accounts
+    severity: high
+    likelihood: 3
+    impact: 4
+    applies_to: {os_family: [windows]}
+    description: Còn tệp unattend.xml / sysprep chứa mật khẩu tài khoản (thường là Administrator cục bộ) sau khi cài máy.
+    rationale: >
+      Mật khẩu trong tệp unattend chỉ được mã hoá Base64. Ai đọc được tệp là có mật khẩu quản trị cục bộ, thường dùng chung cho
+      nhiều máy cài từ cùng một ảnh, nên một máy lộ là cả nhóm máy lộ.
+    check: {fact: win.privesc.unattend_passwords, op: empty}
+    evidence: [win.privesc.unattend_passwords]
+    remediation:
+      summary: Xoá tệp unattend sau khi cài xong, đổi mật khẩu quản trị cục bộ, dùng Windows LAPS để mỗi máy có mật khẩu riêng.
+      commands: |
+        Remove-Item C:\Windows\Panther\Unattend.xml
+        Set-LocalUser -Name Administrator -Password (Read-Host -AsSecureString)
+      verify: >-
+        Test-Path C:\Windows\Panther\Unattend.xml
+    references:
+      attack: [T1552.001]

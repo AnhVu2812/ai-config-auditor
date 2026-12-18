@@ -1,0 +1,72 @@
+rules:
+  - id: SSH-002
+    title: SSH chỉ cho phép xác thực bằng khoá (tắt mật khẩu)
+    category: remote_access
+    severity: medium
+    likelihood: 2
+    impact: 3
+    description: SSH còn chấp nhận đăng nhập bằng mật khẩu (PasswordAuthentication hoặc KbdInteractiveAuthentication).
+    rationale: >
+      Xác thực bằng mật khẩu qua mạng mở đường cho dò mật khẩu (brute force) và
+      password spraying. SSH key không thể đoán và không bị lộ qua phishing thông thường.
+    applies_to:
+      requires: [sshd.present]
+    check:
+      all:
+        - {fact: sshd.passwordauthentication, op: eq, value: "no"}
+        - {fact: sshd.kbdinteractiveauthentication, op: eq, value: "no"}
+    evidence: [sshd.usepam, sshd.source]
+    remediation:
+      summary: Tắt cả PasswordAuthentication và KbdInteractiveAuthentication.
+      commands: |
+        printf 'PasswordAuthentication no\nKbdInteractiveAuthentication no\n' | sudo tee -a /etc/ssh/sshd_config.d/00-hardening.conf
+        sudo sshd -t && sudo systemctl reload ssh
+      verify: sudo sshd -T | grep -Ei '^(passwordauthentication|kbdinteractiveauthentication)'
+      caution: >
+        File 50-cloud-init.conf trên ảnh cloud thường bật PasswordAuthentication yes; file 00-hardening.conf
+        được đọc trước nên sẽ thắng. Đảm bảo mọi quản trị viên đã có SSH key.
+    references:
+      cis: Ensure sshd PasswordAuthentication is disabled
+      attack: [T1110.001, T1110.003, T1021.004]
+
+  - id: SSH-005
+    title: SSH tắt chuyển tiếp X11
+    category: remote_access
+    severity: low
+    likelihood: 1
+    impact: 1
+    description: X11Forwarding đang bật trên máy chủ.
+    rationale: Máy chủ không có giao diện đồ hoạ không cần X11; bật tính năng này mở rộng bề mặt tấn công vô ích.
+    applies_to:
+      requires: [sshd.present]
+    check: {fact: sshd.x11forwarding, op: eq, value: "no"}
+    remediation:
+      summary: Đặt X11Forwarding no (file sshd_config mặc định của Ubuntu đang để yes).
+      commands: |
+        echo 'X11Forwarding no' | sudo tee -a /etc/ssh/sshd_config.d/00-hardening.conf
+        sudo sshd -t && sudo systemctl reload ssh
+      verify: sudo sshd -T | grep -i '^x11forwarding'
+    references:
+      cis: Ensure sshd X11Forwarding is disabled
+
+  - id: SSH-007
+    title: SSH không dùng thuật toán mã hoá yếu
+    category: remote_access
+    severity: medium
+    likelihood: 1
+    impact: 3
+    description: SSH còn bật cipher, MAC hoặc thuật toán trao đổi khoá đã lỗi thời (CBC, MD5, SHA-1, -96).
+    rationale: Thuật toán yếu có thể bị tấn công hạ cấp hoặc giải mã, làm mất tính bí mật của phiên quản trị.
+    applies_to:
+      requires: [sshd.present]
+    check: {fact: sshd.weak_algorithms, op: empty}
+    remediation:
+      summary: Chỉ khai báo các thuật toán hiện đại (mặc định của OpenSSH 9.x đã đạt).
+      commands: |
+        # Xoá các dòng Ciphers/MACs/KexAlgorithms tự thêm có thuật toán yếu, hoặc khai báo rõ:
+        echo 'Ciphers chacha20-poly1305@openssh.com,aes256-gcm@openssh.com,aes128-gcm@openssh.com,aes256-ctr,aes192-ctr,aes128-ctr' | sudo tee -a /etc/ssh/sshd_config.d/00-hardening.conf
+        sudo sshd -t && sudo systemctl reload ssh
+      verify: sudo sshd -T | grep -Ei '^(ciphers|macs|kexalgorithms)'
+    references:
+      cis: Ensure sshd Ciphers, MACs and KexAlgorithms are configured
+      attack: [T1557, T1040]

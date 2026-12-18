@@ -1,0 +1,24 @@
+rules:
+  - id: ACC-001
+    title: Tài khoản không hoạt động đã bị khoá
+    category: accounts
+    severity: medium
+    likelihood: 2
+    impact: 3
+    description: Có tài khoản người dùng còn mật khẩu hiệu lực nhưng không đăng nhập trong thời gian dài hoặc chưa từng đăng nhập.
+    rationale: >
+      Tài khoản bị bỏ quên (nhân viên đã nghỉ, tài khoản thử nghiệm) ít được theo dõi,
+      mật khẩu thường cũ và yếu, là mục tiêu ưa thích để chiếm quyền mà không bị chú ý.
+    check: {fact: accounts.dormant_unlocked, op: empty}
+    evidence: [accounts.interactive_users]
+    remediation:
+      summary: Khoá hoặc xoá các tài khoản không còn dùng.
+      commands: |
+        sudo usermod -L <user> && sudo chage -E 0 <user>     # khoá và cho hết hạn
+        # hoặc xoá hẳn:  sudo userdel -r <user>
+      verify: >-
+        sudo passwd -S <user>   (cột thứ 2 phải là L)
+    references:
+      cis: Ensure inactive password lock is configured
+      attack: [T1078.003]
+

@@ -1,0 +1,6385 @@
+version: '2.1'
+policies:
+  cis_ubuntu24-04:
+    '35500':
+      rule: CISL-001
+      cis: 1.1.1.1
+      severity: low
+      attack:
+      - T1068
+      severity_source: file nhóm
+      level1: true
+      title_vi: Mô-đun nhân cramfs không nạp được
+    '35501':
+      rule: CISL-002
+      cis: 1.1.1.2
+      severity: low
+      attack:
+      - T1068
+      severity_source: file nhóm
+      level1: true
+      title_vi: Mô-đun nhân freevxfs không nạp được
+    '35502':
+      rule: CISL-003
+      cis: 1.1.1.3
+      severity: low
+      attack:
+      - T1068
+      severity_source: file nhóm
+      level1: true
+      title_vi: Mô-đun nhân hfs không nạp được
+    '35503':
+      rule: CISL-004
+      cis: 1.1.1.4
+      severity: low
+      attack:
+      - T1068
+      severity_source: file nhóm
+      level1: true
+      title_vi: Mô-đun nhân hfsplus không nạp được
+    '35504':
+      rule: CISL-005
+      cis: 1.1.1.5
+      severity: low
+      attack:
+      - T1068
+      severity_source: file nhóm
+      level1: true
+      title_vi: Mô-đun nhân jffs2 không nạp được
+    '35505':
+      rule: CISL-006
+      cis: 1.1.1.6
+      severity: low
+      attack:
+      - T1222.002
+      severity_source: 'Mô-đun hệ thống tệp ít dùng; giảm bề mặt tấn công nhân, khó khai thác từ xa'
+      level1: false
+      title_vi: ''
+    '35506':
+      rule: CISL-007
+      cis: 1.1.1.7
+      severity: low
+      attack:
+      - T1222.002
+      severity_source: 'Mô-đun hệ thống tệp ít dùng; giảm bề mặt tấn công nhân, khó khai thác từ xa'
+      level1: false
+      title_vi: ''
+    '35507':
+      rule: CISL-008
+      cis: 1.1.1.8
+      severity: low
+      attack:
+      - T1222.002
+      severity_source: 'Mô-đun hệ thống tệp ít dùng; giảm bề mặt tấn công nhân, khó khai thác từ xa'
+      level1: false
+      title_vi: ''
+    '35508':
+      rule: CISL-009
+      cis: 1.1.1.9
+      severity: medium
+      attack:
+      - T1068
+      severity_source: file nhóm
+      level1: true
+      title_vi: Mô-đun nhân usb-storage không nạp được
+    '35509':
+      rule: CISL-010
+      cis: 1.1.1.10
+      severity: low
+      attack:
+      - T1222.002
+      severity_source: 'Mô-đun hệ thống tệp ít dùng; giảm bề mặt tấn công nhân, khó khai thác từ xa'
+      level1: false
+      title_vi: ''
+    '35510':
+      rule: CISL-011
+      cis: 1.1.2.1.1
+      severity: low
+      attack:
+      - T1222.002
+      severity_source: file nhóm
+      level1: true
+      title_vi: /tmp là phân vùng hoặc tmpfs riêng
+    '35511':
+      rule: CISL-012
+      cis: 1.1.2.1.2
+      severity: low
+      attack:
+      - T1222.002
+      severity_source: file nhóm
+      level1: true
+      title_vi: Phân vùng /tmp có tuỳ chọn nodev
+    '35512':
+      rule: CISL-013
+      cis: 1.1.2.1.3
+      severity: low
+      attack:
+      - T1222.002
+      severity_source: file nhóm
+      level1: true
+      title_vi: Phân vùng /tmp có tuỳ chọn nosuid
+    '35513':
+      rule: CISL-014
+      cis: 1.1.2.1.4
+      severity: low
+      attack:
+      - T1222.002
+      severity_source: file nhóm
+      level1: true
+      title_vi: Phân vùng /tmp có tuỳ chọn noexec
+    '35514':
+      rule: CISL-015
+      cis: 1.1.2.2.1
+      severity: low
+      attack:
+      - T1222.002
+      severity_source: file nhóm
+      level1: true
+      title_vi: /dev/shm là phân vùng hoặc tmpfs riêng
+    '35515':
+      rule: CISL-016
+      cis: 1.1.2.2.2
+      severity: low
+      attack:
+      - T1222.002
+      severity_source: file nhóm
+      level1: true
+      title_vi: Phân vùng /dev/shm có tuỳ chọn nodev
+    '35516':
+      rule: CISL-017
+      cis: 1.1.2.2.3
+      severity: low
+      attack:
+      - T1222.002
+      severity_source: file nhóm
+      level1: true
+      title_vi: Phân vùng /dev/shm có tuỳ chọn nosuid
+    '35517':
+      rule: CISL-018
+      cis: 1.1.2.2.4
+      severity: low
+      attack:
+      - T1222.002
+      severity_source: file nhóm
+      level1: true
+      title_vi: Phân vùng /dev/shm có tuỳ chọn noexec
+    '35518':
+      rule: CISL-019
+      cis: 1.1.2.3.1
+      severity: low
+      attack:
+      - T1222.002
+      severity_source: 'Phân vùng riêng: chủ yếu chống đầy đĩa/tách quyền, không trực tiếp mở đường tấn công'
+      level1: false
+      title_vi: ''
+    '35519':
+      rule: CISL-020
+      cis: 1.1.2.3.2
+      severity: low
+      attack:
+      - T1222.002
+      severity_source: file nhóm
+      level1: true
+      title_vi: Phân vùng /home có tuỳ chọn nodev
+    '35520':
+      rule: CISL-021
+      cis: 1.1.2.3.3
+      severity: low
+      attack:
+      - T1222.002
+      severity_source: file nhóm
+      level1: true
+      title_vi: Phân vùng /home có tuỳ chọn nosuid
+    '35521':
+      rule: CISL-022
+      cis: 1.1.2.4.1
+      severity: low
+      attack:
+      - T1222.002
+      severity_source: 'Phân vùng riêng: chủ yếu chống đầy đĩa/tách quyền, không trực tiếp mở đường tấn công'
+      level1: false
+      title_vi: ''
+    '35522':
+      rule: CISL-023
+      cis: 1.1.2.4.2
+      severity: low
+      attack:
+      - T1222.002
+      severity_source: file nhóm
+      level1: true
+      title_vi: Phân vùng /var có tuỳ chọn nodev
+    '35523':
+      rule: CISL-024
+      cis: 1.1.2.4.3
+      severity: low
+      attack:
+      - T1222.002
+      severity_source: file nhóm
+      level1: true
+      title_vi: Phân vùng /var có tuỳ chọn nosuid
+    '35524':
+      rule: CISL-025
+      cis: 1.1.2.5.1
+      severity: low
+      attack:
+      - T1222.002
+      severity_source: 'Phân vùng riêng: chủ yếu chống đầy đĩa/tách quyền, không trực tiếp mở đường tấn công'
+      level1: false
+      title_vi: ''
+    '35525':
+      rule: CISL-026
+      cis: 1.1.2.5.2
+      severity: low
+      attack:
+      - T1222.002
+      severity_source: file nhóm
+      level1: true
+      title_vi: Phân vùng /var/tmp có tuỳ chọn nodev
+    '35526':
+      rule: CISL-027
+      cis: 1.1.2.5.3
+      severity: low
+      attack:
+      - T1222.002
+      severity_source: file nhóm
+      level1: true
+      title_vi: Phân vùng /var/tmp có tuỳ chọn nosuid
+    '35527':
+      rule: CISL-028
+      cis: 1.1.2.5.4
+      severity: low
+      attack:
+      - T1222.002
+      severity_source: file nhóm
+      level1: true
+      title_vi: Phân vùng /var/tmp có tuỳ chọn noexec
+    '35528':
+      rule: CISL-029
+      cis: 1.1.2.6.1
+      severity: low
+      attack:
+      - T1222.002
+      severity_source: 'Phân vùng riêng: chủ yếu chống đầy đĩa/tách quyền, không trực tiếp mở đường tấn công'
+      level1: false
+      title_vi: ''
+    '35529':
+      rule: CISL-030
+      cis: 1.1.2.6.2
+      severity: low
+      attack:
+      - T1222.002
+      severity_source: file nhóm
+      level1: true
+      title_vi: Phân vùng /var/log có tuỳ chọn nodev
+    '35530':
+      rule: CISL-031
+      cis: 1.1.2.6.3
+      severity: low
+      attack:
+      - T1222.002
+      severity_source: file nhóm
+      level1: true
+      title_vi: Phân vùng /var/log có tuỳ chọn nosuid
+    '35531':
+      rule: CISL-032
+      cis: 1.1.2.6.4
+      severity: low
+      attack:
+      - T1222.002
+      severity_source: file nhóm
+      level1: true
+      title_vi: Phân vùng /var/log có tuỳ chọn noexec
+    '35532':
+      rule: CISL-033
+      cis: 1.1.2.7.1
+      severity: low
+      attack:
+      - T1222.002
+      severity_source: 'Phân vùng riêng: chủ yếu chống đầy đĩa/tách quyền, không trực tiếp mở đường tấn công'
+      level1: false
+      title_vi: ''
+    '35533':
+      rule: CISL-034
+      cis: 1.1.2.7.2
+      severity: low
+      attack:
+      - T1222.002
+      severity_source: file nhóm
+      level1: true
+      title_vi: Phân vùng /var/log/audit có tuỳ chọn nodev
+    '35534':
+      rule: CISL-035
+      cis: 1.1.2.7.3
+      severity: low
+      attack:
+      - T1222.002
+      severity_source: file nhóm
+      level1: true
+      title_vi: Phân vùng /var/log/audit có tuỳ chọn nosuid
+    '35535':
+      rule: CISL-036
+      cis: 1.1.2.7.4
+      severity: low
+      attack:
+      - T1222.002
+      severity_source: file nhóm
+      level1: true
+      title_vi: Phân vùng /var/log/audit có tuỳ chọn noexec
+    '35536':
+      rule: CISL-037
+      cis: 1.3.1.1
+      severity: medium
+      attack:
+      - T1068
+      severity_source: file nhóm
+      level1: true
+      title_vi: Gói AppArmor được cài
+    '35537':
+      rule: CISL-038
+      cis: 1.3.1.2
+      severity: medium
+      attack:
+      - T1068
+      severity_source: file nhóm
+      level1: true
+      title_vi: AppArmor được bật trên nhân
+    '35538':
+      rule: CISL-039
+      cis: 1.3.1.3
+      severity: medium
+      attack:
+      - T1068
+      severity_source: 'AppArmor giới hạn thiệt hại khi một dịch vụ bị chiếm'
+      level1: false
+      title_vi: ''
+    '35539':
+      rule: CISL-040
+      cis: 1.3.1.4
+      severity: medium
+      attack:
+      - T1068
+      severity_source: 'AppArmor giới hạn thiệt hại khi một dịch vụ bị chiếm'
+      level1: false
+      title_vi: ''
+    '35540':
+      rule: CISL-041
+      cis: 1.4.1
+      severity: medium
+      attack:
+      - T1068
+      severity_source: file nhóm
+      level1: true
+      title_vi: Bootloader (GRUB) có đặt mật khẩu
+    '35541':
+      rule: CISL-042
+      cis: 1.4.2
+      severity: medium
+      attack:
+      - T1222.002
+      severity_source: file nhóm
+      level1: true
+      title_vi: Quyền truy cập cấu hình bootloader /boot/grub/grub.cfg chặt chẽ
+    '35542':
+      rule: CISL-043
+      cis: 1.5.1
+      severity: medium
+      attack:
+      - T1068
+      severity_source: file nhóm
+      level1: true
+      title_vi: sysctl kernel.randomize_va_space đặt đúng giá trị khuyến nghị
+    '35543':
+      rule: CISL-044
+      cis: 1.5.3
+      severity: medium
+      attack:
+      - T1068
+      severity_source: file nhóm
+      level1: true
+      title_vi: sysctl fs.suid_dumpable đặt đúng giá trị khuyến nghị
+    '35544':
+      rule: CISL-045
+      cis: 1.5.4
+      severity: low
+      attack:
+      - T1210
+      severity_source: file nhóm
+      level1: true
+      title_vi: Gói prelink không được cài
+    '35545':
+      rule: CISL-046
+      cis: 1.5.5
+      severity: low
+      attack:
+      - T1068
+      severity_source: file nhóm
+      level1: true
+      title_vi: Tắt báo cáo lỗi tự động (Apport)
+    '35546':
+      rule: CISL-047
+      cis: 1.6.1
+      severity: low
+      attack:
+      - T1068
+      severity_source: file nhóm
+      level1: true
+      title_vi: /etc/motd không tiết lộ thông tin hệ điều hành
+    '35547':
+      rule: CISL-048
+      cis: 1.6.2
+      severity: low
+      attack:
+      - T1068
+      severity_source: file nhóm
+      level1: true
+      title_vi: /etc/issue không tiết lộ thông tin hệ điều hành
+    '35548':
+      rule: CISL-049
+      cis: 1.6.3
+      severity: low
+      attack:
+      - T1068
+      severity_source: file nhóm
+      level1: true
+      title_vi: /etc/issue.net không tiết lộ thông tin hệ điều hành
+    '35549':
+      rule: CISL-050
+      cis: 1.6.4
+      severity: low
+      attack:
+      - T1222.002
+      severity_source: file nhóm
+      level1: true
+      title_vi: Quyền truy cập /etc/motd chặt chẽ
+    '35550':
+      rule: CISL-051
+      cis: 1.6.5
+      severity: low
+      attack:
+      - T1222.002
+      severity_source: file nhóm
+      level1: true
+      title_vi: Quyền truy cập /etc/issue chặt chẽ
+    '35551':
+      rule: CISL-052
+      cis: 1.6.6
+      severity: low
+      attack:
+      - T1222.002
+      severity_source: file nhóm
+      level1: true
+      title_vi: Quyền truy cập /etc/issue.net chặt chẽ
+    '35552':
+      rule: CISL-053
+      cis: 1.7.1
+      severity: low
+      attack:
+      - T1068
+      severity_source: 'Thành phần giao diện đồ hoạ; máy chủ không dùng GUI'
+      level1: false
+      title_vi: ''
+    '35553':
+      rule: CISL-054
+      cis: 1.7.2
+      severity: low
+      attack:
+      - T1068
+      severity_source: file nhóm
+      level1: true
+      title_vi: GDM hiển thị banner đăng nhập
+    '35554':
+      rule: CISL-055
+      cis: 1.7.3
+      severity: low
+      attack:
+      - T1068
+      severity_source: file nhóm
+      level1: true
+      title_vi: GDM ẩn danh sách người dùng
+    '35555':
+      rule: CISL-056
+      cis: 1.7.5
+      severity: low
+      attack:
+      - T1068
+      severity_source: 'Thành phần giao diện đồ hoạ; máy chủ không dùng GUI'
+      level1: false
+      title_vi: ''
+    '35556':
+      rule: CISL-057
+      cis: 1.7.6
+      severity: low
+      attack:
+      - T1068
+      severity_source: file nhóm
+      level1: true
+      title_vi: GDM tắt tự động mount thiết bị rời
+    '35557':
+      rule: CISL-058
+      cis: 1.7.7
+      severity: low
+      attack:
+      - T1068
+      severity_source: 'Thành phần giao diện đồ hoạ; máy chủ không dùng GUI'
+      level1: false
+      title_vi: ''
+    '35558':
+      rule: CISL-059
+      cis: 1.7.8
+      severity: low
+      attack:
+      - T1068
+      severity_source: file nhóm
+      level1: true
+      title_vi: GDM tắt autorun thiết bị rời
+    '35559':
+      rule: CISL-060
+      cis: 1.7.9
+      severity: low
+      attack:
+      - T1068
+      severity_source: 'Thành phần giao diện đồ hoạ; máy chủ không dùng GUI'
+      level1: false
+      title_vi: ''
+    '35560':
+      rule: CISL-061
+      cis: 1.7.10
+      severity: medium
+      attack:
+      - T1210
+      severity_source: file nhóm
+      level1: true
+      title_vi: XDMCP không được bật
+    '35561':
+      rule: CISL-062
+      cis: 2.1.1
+      severity: low
+      attack:
+      - T1210
+      severity_source: file nhóm
+      level1: true
+      title_vi: Dịch vụ autofs không được sử dụng
+    '35562':
+      rule: CISL-063
+      cis: 2.1.2
+      severity: medium
+      attack:
+      - T1210
+      severity_source: file nhóm
+      level1: true
+      title_vi: Dịch vụ avahi không được sử dụng
+    '35563':
+      rule: CISL-064
+      cis: 2.1.3
+      severity: medium
+      attack:
+      - T1210
+      severity_source: file nhóm
+      level1: true
+      title_vi: Dịch vụ máy chủ DHCP không được sử dụng
+    '35564':
+      rule: CISL-065
+      cis: 2.1.4
+      severity: medium
+      attack:
+      - T1210
+      severity_source: file nhóm
+      level1: true
+      title_vi: Dịch vụ máy chủ DNS không được sử dụng
+    '35565':
+      rule: CISL-066
+      cis: 2.1.5
+      severity: medium
+      attack:
+      - T1210
+      severity_source: file nhóm
+      level1: true
+      title_vi: Dịch vụ dnsmasq không được sử dụng
+    '35566':
+      rule: CISL-067
+      cis: 2.1.6
+      severity: high
+      attack:
+      - T1210
+      severity_source: file nhóm
+      level1: true
+      title_vi: Dịch vụ máy chủ FTP không được sử dụng
+    '35567':
+      rule: CISL-068
+      cis: 2.1.7
+      severity: medium
+      attack:
+      - T1210
+      severity_source: file nhóm
+      level1: true
+      title_vi: Dịch vụ máy chủ LDAP không được sử dụng
+    '35568':
+      rule: CISL-069
+      cis: 2.1.8
+      severity: medium
+      attack:
+      - T1210
+      severity_source: file nhóm
+      level1: true
+      title_vi: Dịch vụ máy chủ IMAP/POP3 không được sử dụng
+    '35569':
+      rule: CISL-070
+      cis: 2.1.9
+      severity: medium
+      attack:
+      - T1210
+      severity_source: file nhóm
+      level1: true
+      title_vi: Dịch vụ máy chủ NFS không được sử dụng
+    '35570':
+      rule: CISL-071
+      cis: 2.1.10
+      severity: high
+      attack:
+      - T1210
+      severity_source: file nhóm
+      level1: true
+      title_vi: Dịch vụ máy chủ NIS không được sử dụng
+    '35571':
+      rule: CISL-072
+      cis: 2.1.11
+      severity: low
+      attack:
+      - T1210
+      severity_source: file nhóm
+      level1: true
+      title_vi: Dịch vụ máy chủ in (CUPS) không được sử dụng
+    '35572':
+      rule: CISL-073
+      cis: 2.1.12
+      severity: medium
+      attack:
+      - T1210
+      severity_source: file nhóm
+      level1: true
+      title_vi: Dịch vụ rpcbind không được sử dụng
+    '35573':
+      rule: CISL-074
+      cis: 2.1.13
+      severity: medium
+      attack:
+      - T1210
+      severity_source: file nhóm
+      level1: true
+      title_vi: Dịch vụ rsync không được sử dụng
+    '35574':
+      rule: CISL-075
+      cis: 2.1.14
+      severity: medium
+      attack:
+      - T1210
+      severity_source: file nhóm
+      level1: true
+      title_vi: Dịch vụ máy chủ Samba không được sử dụng
+    '35575':
+      rule: CISL-076
+      cis: 2.1.15
+      severity: medium
+      attack:
+      - T1210
+      severity_source: file nhóm
+      level1: true
+      title_vi: Dịch vụ SNMP không được sử dụng
+    '35576':
+      rule: CISL-077
+      cis: 2.1.16
+      severity: high
+      attack:
+      - T1210
+      severity_source: file nhóm
+      level1: true
+      title_vi: Dịch vụ máy chủ TFTP không được sử dụng
+    '35577':
+      rule: CISL-078
+      cis: 2.1.17
+      severity: medium
+      attack:
+      - T1210
+      severity_source: file nhóm
+      level1: true
+      title_vi: Dịch vụ web proxy không được sử dụng
+    '35578':
+      rule: CISL-079
+      cis: 2.1.18
+      severity: medium
+      attack:
+      - T1210
+      severity_source: file nhóm
+      level1: true
+      title_vi: Dịch vụ máy chủ web không được sử dụng
+    '35579':
+      rule: CISL-080
+      cis: 2.1.19
+      severity: medium
+      attack:
+      - T1210
+      severity_source: file nhóm
+      level1: true
+      title_vi: Dịch vụ xinetd không được sử dụng
+    '35580':
+      rule: CISL-081
+      cis: 2.1.20
+      severity: low
+      attack:
+      - T1210
+      severity_source: 'Thành phần giao diện đồ hoạ; máy chủ không dùng GUI'
+      level1: false
+      title_vi: ''
+    '35581':
+      rule: CISL-082
+      cis: 2.1.21
+      severity: medium
+      attack:
+      - T1557
+      severity_source: file nhóm
+      level1: true
+      title_vi: MTA chỉ lắng nghe trên loopback
+    '35582':
+      rule: CISL-083
+      cis: 2.2.1
+      severity: medium
+      attack:
+      - T1210
+      severity_source: file nhóm
+      level1: true
+      title_vi: Gói NIS client không được cài
+    '35583':
+      rule: CISL-084
+      cis: 2.2.2
+      severity: medium
+      attack:
+      - T1210
+      severity_source: file nhóm
+      level1: true
+      title_vi: Gói rsh client không được cài
+    '35584':
+      rule: CISL-085
+      cis: 2.2.3
+      severity: low
+      attack:
+      - T1210
+      severity_source: file nhóm
+      level1: true
+      title_vi: Gói talk client không được cài
+    '35585':
+      rule: CISL-086
+      cis: 2.2.4
+      severity: low
+      attack:
+      - T1210
+      severity_source: file nhóm
+      level1: true
+      title_vi: Gói telnet client không được cài
+    '35586':
+      rule: CISL-087
+      cis: 2.2.5
+      severity: low
+      attack:
+      - T1210
+      severity_source: file nhóm
+      level1: true
+      title_vi: Gói LDAP client không được cài
+    '35587':
+      rule: CISL-088
+      cis: 2.2.6
+      severity: low
+      attack:
+      - T1210
+      severity_source: file nhóm
+      level1: true
+      title_vi: Gói FTP client không được cài
+    '35588':
+      rule: CISL-089
+      cis: 2.3.2.1
+      severity: low
+      attack:
+      - T1210
+      severity_source: file nhóm
+      level1: true
+      title_vi: systemd-timesyncd có máy chủ thời gian được duyệt
+    '35589':
+      rule: CISL-090
+      cis: 2.3.2.2
+      severity: low
+      attack:
+      - T1210
+      severity_source: file nhóm
+      level1: true
+      title_vi: systemd-timesyncd được bật và đang chạy
+    '35590':
+      rule: CISL-091
+      cis: 2.3.3.1
+      severity: low
+      attack:
+      - T1210
+      severity_source: file nhóm
+      level1: true
+      title_vi: chrony có máy chủ thời gian được duyệt
+    '35591':
+      rule: CISL-092
+      cis: 2.3.3.2
+      severity: low
+      attack:
+      - T1210
+      severity_source: file nhóm
+      level1: true
+      title_vi: chrony chạy bằng người dùng _chrony
+    '35592':
+      rule: CISL-093
+      cis: 2.3.3.3
+      severity: low
+      attack:
+      - T1210
+      severity_source: file nhóm
+      level1: true
+      title_vi: chrony được bật và đang chạy
+    '35593':
+      rule: CISL-094
+      cis: 2.4.1.1
+      severity: low
+      attack:
+      - T1210
+      severity_source: file nhóm
+      level1: true
+      title_vi: Dịch vụ cron được bật và đang chạy
+    '35594':
+      rule: CISL-095
+      cis: 2.4.1.2
+      severity: low
+      attack:
+      - T1222.002
+      severity_source: file nhóm
+      level1: true
+      title_vi: Quyền truy cập /etc/crontab chặt chẽ
+    '35595':
+      rule: CISL-096
+      cis: 2.4.1.3
+      severity: low
+      attack:
+      - T1222.002
+      severity_source: file nhóm
+      level1: true
+      title_vi: Quyền truy cập /etc/cron.hourly chặt chẽ
+    '35596':
+      rule: CISL-097
+      cis: 2.4.1.4
+      severity: low
+      attack:
+      - T1222.002
+      severity_source: file nhóm
+      level1: true
+      title_vi: Quyền truy cập /etc/cron.daily chặt chẽ
+    '35597':
+      rule: CISL-098
+      cis: 2.4.1.5
+      severity: low
+      attack:
+      - T1222.002
+      severity_source: file nhóm
+      level1: true
+      title_vi: Quyền truy cập /etc/cron.weekly chặt chẽ
+    '35598':
+      rule: CISL-099
+      cis: 2.4.1.6
+      severity: low
+      attack:
+      - T1222.002
+      severity_source: file nhóm
+      level1: true
+      title_vi: Quyền truy cập /etc/cron.monthly chặt chẽ
+    '35599':
+      rule: CISL-100
+      cis: 2.4.1.7
+      severity: low
+      attack:
+      - T1222.002
+      severity_source: file nhóm
+      level1: true
+      title_vi: Quyền truy cập /etc/cron.d chặt chẽ
+    '35600':
+      rule: CISL-101
+      cis: 2.4.1.8
+      severity: medium
+      attack:
+      - T1548.003
+      severity_source: file nhóm
+      level1: true
+      title_vi: crontab chỉ cho người dùng được phép (cron.allow)
+    '35601':
+      rule: CISL-102
+      cis: 2.4.2.1
+      severity: medium
+      attack:
+      - T1548.003
+      severity_source: file nhóm
+      level1: true
+      title_vi: at chỉ cho người dùng được phép (at.allow)
+    '35602':
+      rule: CISL-103
+      cis: 3.1.2
+      severity: low
+      attack:
+      - T1557
+      severity_source: file nhóm
+      level1: true
+      title_vi: Không có giao diện mạng không dây
+    '35603':
+      rule: CISL-104
+      cis: 3.1.3
+      severity: low
+      attack:
+      - T1210
+      severity_source: file nhóm
+      level1: true
+      title_vi: Dịch vụ bluetooth không được sử dụng
+    '35604':
+      rule: CISL-105
+      cis: 3.2.1
+      severity: medium
+      attack:
+      - T1557
+      severity_source: file nhóm
+      level1: true
+      title_vi: Mô-đun nhân dccp không nạp được
+    '35605':
+      rule: CISL-106
+      cis: 3.2.2
+      severity: medium
+      attack:
+      - T1557
+      severity_source: file nhóm
+      level1: true
+      title_vi: Mô-đun nhân tipc không nạp được
+    '35606':
+      rule: CISL-107
+      cis: 3.2.3
+      severity: medium
+      attack:
+      - T1557
+      severity_source: file nhóm
+      level1: true
+      title_vi: Mô-đun nhân rds không nạp được
+    '35607':
+      rule: CISL-108
+      cis: 3.2.4
+      severity: medium
+      attack:
+      - T1557
+      severity_source: file nhóm
+      level1: true
+      title_vi: Mô-đun nhân sctp không nạp được
+    '35608':
+      rule: CISL-109
+      cis: 3.3.1
+      severity: medium
+      attack:
+      - T1557
+      severity_source: file nhóm
+      level1: true
+      title_vi: sysctl net.ipv4.conf.all.forwarding đặt đúng giá trị khuyến nghị
+    '35609':
+      rule: CISL-110
+      cis: 3.3.2
+      severity: medium
+      attack:
+      - T1557
+      severity_source: file nhóm
+      level1: true
+      title_vi: sysctl net.ipv4.conf.all.send_redirects đặt đúng giá trị khuyến nghị
+    '35610':
+      rule: CISL-111
+      cis: 3.3.3
+      severity: low
+      attack:
+      - T1557
+      severity_source: file nhóm
+      level1: true
+      title_vi: sysctl net.ipv4.icmp_ignore_bogus_error_responses đặt đúng giá trị khuyến nghị
+    '35611':
+      rule: CISL-112
+      cis: 3.3.4
+      severity: low
+      attack:
+      - T1557
+      severity_source: file nhóm
+      level1: true
+      title_vi: sysctl net.ipv4.icmp_echo_ignore_broadcasts đặt đúng giá trị khuyến nghị
+    '35612':
+      rule: CISL-113
+      cis: 3.3.5
+      severity: medium
+      attack:
+      - T1557
+      severity_source: file nhóm
+      level1: true
+      title_vi: sysctl net.ipv4.conf.all.accept_redirects đặt đúng giá trị khuyến nghị
+    '35613':
+      rule: CISL-114
+      cis: 3.3.6
+      severity: low
+      attack:
+      - T1557
+      severity_source: file nhóm
+      level1: true
+      title_vi: sysctl net.ipv4.conf.all.secure_redirects đặt đúng giá trị khuyến nghị
+    '35614':
+      rule: CISL-115
+      cis: 3.3.7
+      severity: medium
+      attack:
+      - T1557
+      severity_source: file nhóm
+      level1: true
+      title_vi: sysctl net.ipv4.conf.all.rp_filter đặt đúng giá trị khuyến nghị
+    '35615':
+      rule: CISL-116
+      cis: 3.3.8
+      severity: medium
+      attack:
+      - T1557
+      severity_source: file nhóm
+      level1: true
+      title_vi: sysctl net.ipv4.conf.all.accept_source_route đặt đúng giá trị khuyến nghị
+    '35616':
+      rule: CISL-117
+      cis: 3.3.9
+      severity: low
+      attack:
+      - T1557
+      severity_source: file nhóm
+      level1: true
+      title_vi: sysctl net.ipv4.conf.all.log_martians đặt đúng giá trị khuyến nghị
+    '35617':
+      rule: CISL-118
+      cis: 3.3.10
+      severity: medium
+      attack:
+      - T1557
+      severity_source: file nhóm
+      level1: true
+      title_vi: sysctl net.ipv4.tcp_syncookies đặt đúng giá trị khuyến nghị
+    '35618':
+      rule: CISL-119
+      cis: 3.3.11
+      severity: low
+      attack:
+      - T1557
+      severity_source: file nhóm
+      level1: true
+      title_vi: sysctl net.ipv6.conf.all.accept_ra đặt đúng giá trị khuyến nghị
+    '35619':
+      rule: CISL-120
+      cis: 4.1.1
+      severity: low
+      attack:
+      - T1046
+      severity_source: 'Kiểm tra cho công cụ tường lửa thay thế (nftables/iptables)'
+      level1: false
+      title_vi: ''
+    '35620':
+      rule: CISL-121
+      cis: 4.2.1
+      severity: medium
+      attack:
+      - T1046
+      severity_source: file nhóm
+      level1: true
+      title_vi: Gói ufw được cài
+    '35621':
+      rule: CISL-122
+      cis: 4.2.2
+      severity: low
+      attack:
+      - T1046
+      severity_source: 'Kiểm tra cho công cụ tường lửa thay thế (nftables/iptables)'
+      level1: false
+      title_vi: ''
+    '35622':
+      rule: CISL-123
+      cis: 4.2.3
+      severity: high
+      attack:
+      - T1046
+      severity_source: file nhóm
+      level1: true
+      title_vi: ufw được bật và đang hoạt động
+    '35623':
+      rule: CISL-124
+      cis: 4.2.4
+      severity: medium
+      attack:
+      - T1046
+      severity_source: 'Lưu lượng loopback giả mạo đi qua tường lửa'
+      level1: false
+      title_vi: ''
+    '35624':
+      rule: CISL-125
+      cis: 4.2.7
+      severity: high
+      attack:
+      - T1046
+      severity_source: file nhóm
+      level1: true
+      title_vi: ufw mặc định chặn chiều vào
+    '35625':
+      rule: CISL-126
+      cis: 4.3.1
+      severity: low
+      attack:
+      - T1046
+      severity_source: 'Kiểm tra cho công cụ tường lửa thay thế (nftables/iptables)'
+      level1: false
+      title_vi: ''
+    '35626':
+      rule: CISL-127
+      cis: 4.3.2
+      severity: low
+      attack:
+      - T1046
+      severity_source: 'Kiểm tra cho công cụ tường lửa thay thế (nftables/iptables)'
+      level1: false
+      title_vi: ''
+    '35627':
+      rule: CISL-128
+      cis: 4.3.3
+      severity: low
+      attack:
+      - T1046
+      severity_source: 'Kiểm tra cho công cụ tường lửa thay thế (nftables/iptables)'
+      level1: false
+      title_vi: ''
+    '35628':
+      rule: CISL-129
+      cis: 4.3.4
+      severity: low
+      attack:
+      - T1046
+      severity_source: 'Kiểm tra cho công cụ tường lửa thay thế (nftables/iptables)'
+      level1: false
+      title_vi: ''
+    '35629':
+      rule: CISL-130
+      cis: 4.3.5
+      severity: low
+      attack:
+      - T1046
+      severity_source: 'Kiểm tra cho công cụ tường lửa thay thế (nftables/iptables)'
+      level1: false
+      title_vi: ''
+    '35630':
+      rule: CISL-131
+      cis: 4.3.8
+      severity: low
+      attack:
+      - T1046
+      severity_source: 'Kiểm tra cho công cụ tường lửa thay thế (nftables/iptables)'
+      level1: false
+      title_vi: ''
+    '35631':
+      rule: CISL-132
+      cis: 4.3.9
+      severity: low
+      attack:
+      - T1046
+      severity_source: 'Kiểm tra cho công cụ tường lửa thay thế (nftables/iptables)'
+      level1: false
+      title_vi: ''
+    '35632':
+      rule: CISL-133
+      cis: 4.3.10
+      severity: low
+      attack:
+      - T1046
+      severity_source: 'Kiểm tra cho công cụ tường lửa thay thế (nftables/iptables)'
+      level1: false
+      title_vi: ''
+    '35633':
+      rule: CISL-134
+      cis: 4.4.1.1
+      severity: low
+      attack:
+      - T1046
+      severity_source: 'Kiểm tra cho công cụ tường lửa thay thế (nftables/iptables)'
+      level1: false
+      title_vi: ''
+    '35634':
+      rule: CISL-135
+      cis: 4.4.1.2
+      severity: low
+      attack:
+      - T1046
+      severity_source: 'Kiểm tra cho công cụ tường lửa thay thế (nftables/iptables)'
+      level1: false
+      title_vi: ''
+    '35635':
+      rule: CISL-136
+      cis: 4.4.1.3
+      severity: low
+      attack:
+      - T1046
+      severity_source: 'Kiểm tra cho công cụ tường lửa thay thế (nftables/iptables)'
+      level1: false
+      title_vi: ''
+    '35636':
+      rule: CISL-137
+      cis: 4.4.2.1
+      severity: low
+      attack:
+      - T1046
+      severity_source: 'Kiểm tra cho công cụ tường lửa thay thế (nftables/iptables)'
+      level1: false
+      title_vi: ''
+    '35637':
+      rule: CISL-138
+      cis: 4.4.2.2
+      severity: low
+      attack:
+      - T1046
+      severity_source: 'Kiểm tra cho công cụ tường lửa thay thế (nftables/iptables)'
+      level1: false
+      title_vi: ''
+    '35638':
+      rule: CISL-139
+      cis: 4.4.3.1
+      severity: low
+      attack:
+      - T1046
+      severity_source: 'Kiểm tra cho công cụ tường lửa thay thế (nftables/iptables)'
+      level1: false
+      title_vi: ''
+    '35639':
+      rule: CISL-140
+      cis: 4.4.3.2
+      severity: low
+      attack:
+      - T1046
+      severity_source: 'Kiểm tra cho công cụ tường lửa thay thế (nftables/iptables)'
+      level1: false
+      title_vi: ''
+    '35640':
+      rule: CISL-141
+      cis: 5.1.1
+      severity: medium
+      attack:
+      - T1222.002
+      severity_source: file nhóm
+      level1: true
+      title_vi: Quyền truy cập /etc/ssh/sshd_config và sshd_config.d/*.conf chặt chẽ
+    '35641':
+      rule: CISL-142
+      cis: 5.1.2
+      severity: high
+      attack:
+      - T1222.002
+      severity_source: file nhóm
+      level1: true
+      title_vi: Quyền truy cập khoá riêng host SSH chặt chẽ
+    '35642':
+      rule: CISL-143
+      cis: 5.1.3
+      severity: medium
+      attack:
+      - T1222.002
+      severity_source: file nhóm
+      level1: true
+      title_vi: Quyền truy cập khoá công khai host SSH chặt chẽ
+    '35643':
+      rule: CISL-144
+      cis: 5.1.4
+      severity: medium
+      attack:
+      - T1021.004
+      severity_source: file nhóm
+      level1: true
+      title_vi: SSH giới hạn người dùng/nhóm được đăng nhập (AllowUsers/AllowGroups)
+    '35644':
+      rule: CISL-145
+      cis: 5.1.5
+      severity: low
+      attack:
+      - T1021.004
+      severity_source: file nhóm
+      level1: true
+      title_vi: SSH hiển thị banner cảnh báo
+    '35645':
+      rule: CISL-146
+      cis: 5.1.6
+      severity: medium
+      attack:
+      - T1021.004
+      severity_source: file nhóm
+      level1: true
+      title_vi: SSH không dùng thuật toán mã hoá yếu (CBC, 3DES, arcfour)
+    '35646':
+      rule: CISL-147
+      cis: 5.1.7
+      severity: low
+      attack:
+      - T1021.004
+      severity_source: file nhóm
+      level1: true
+      title_vi: SSH đặt ClientAliveInterval và ClientAliveCountMax > 0
+    '35647':
+      rule: CISL-148
+      cis: 5.1.8
+      severity: medium
+      attack:
+      - T1021.004
+      severity_source: 'Chuyển tiếp qua SSH cho phép đào hầm vào mạng nội bộ'
+      level1: false
+      title_vi: ''
+    '35648':
+      rule: CISL-149
+      cis: 5.1.9
+      severity: low
+      attack:
+      - T1021.004
+      severity_source: 'GSSAPI chỉ dùng trong môi trường Kerberos'
+      level1: false
+      title_vi: ''
+    '35649':
+      rule: CISL-150
+      cis: 5.1.10
+      severity: medium
+      attack:
+      - T1021.004
+      severity_source: file nhóm
+      level1: true
+      title_vi: SSH tắt HostbasedAuthentication
+    '35650':
+      rule: CISL-151
+      cis: 5.1.11
+      severity: medium
+      attack:
+      - T1021.004
+      severity_source: file nhóm
+      level1: true
+      title_vi: SSH bật IgnoreRhosts
+    '35651':
+      rule: CISL-152
+      cis: 5.1.12
+      severity: medium
+      attack:
+      - T1021.004
+      severity_source: file nhóm
+      level1: true
+      title_vi: SSH không dùng thuật toán trao đổi khoá yếu
+    '35652':
+      rule: CISL-153
+      cis: 5.1.13
+      severity: low
+      attack:
+      - T1021.004
+      severity_source: file nhóm
+      level1: true
+      title_vi: SSH LoginGraceTime trong khoảng 1-60 giây
+    '35653':
+      rule: CISL-154
+      cis: 5.1.14
+      severity: low
+      attack:
+      - T1021.004
+      severity_source: file nhóm
+      level1: true
+      title_vi: SSH LogLevel là INFO hoặc VERBOSE
+    '35654':
+      rule: CISL-155
+      cis: 5.1.15
+      severity: medium
+      attack:
+      - T1021.004
+      severity_source: file nhóm
+      level1: true
+      title_vi: SSH không dùng thuật toán MAC yếu
+    '35655':
+      rule: CISL-156
+      cis: 5.1.16
+      severity: medium
+      attack:
+      - T1021.004
+      severity_source: file nhóm
+      level1: true
+      title_vi: SSH MaxAuthTries không quá 4
+    '35656':
+      rule: CISL-157
+      cis: 5.1.17
+      severity: low
+      attack:
+      - T1021.004
+      severity_source: file nhóm
+      level1: true
+      title_vi: SSH MaxSessions không quá 10
+    '35657':
+      rule: CISL-158
+      cis: 5.1.18
+      severity: low
+      attack:
+      - T1021.004
+      severity_source: file nhóm
+      level1: true
+      title_vi: SSH MaxStartups 10:30:60 hoặc chặt hơn
+    '35658':
+      rule: CISL-159
+      cis: 5.1.19
+      severity: critical
+      attack:
+      - T1021.004
+      severity_source: file nhóm
+      level1: true
+      title_vi: SSH không cho phép mật khẩu rỗng
+    '35659':
+      rule: CISL-160
+      cis: 5.1.20
+      severity: high
+      attack:
+      - T1021.004
+      severity_source: file nhóm
+      level1: true
+      title_vi: SSH không cho phép root đăng nhập
+    '35660':
+      rule: CISL-161
+      cis: 5.1.21
+      severity: medium
+      attack:
+      - T1021.004
+      severity_source: file nhóm
+      level1: true
+      title_vi: SSH tắt PermitUserEnvironment
+    '35661':
+      rule: CISL-162
+      cis: 5.1.22
+      severity: medium
+      attack:
+      - T1021.004
+      severity_source: file nhóm
+      level1: true
+      title_vi: SSH bật UsePAM
+    '35662':
+      rule: CISL-163
+      cis: 5.2.1
+      severity: medium
+      attack:
+      - T1548.003
+      severity_source: file nhóm
+      level1: true
+      title_vi: Gói sudo được cài
+    '35663':
+      rule: CISL-164
+      cis: 5.2.2
+      severity: medium
+      attack:
+      - T1548.003
+      severity_source: file nhóm
+      level1: true
+      title_vi: sudo chạy lệnh trong pseudo-terminal (use_pty)
+    '35664':
+      rule: CISL-165
+      cis: 5.2.3
+      severity: medium
+      attack:
+      - T1685.006
+      severity_source: file nhóm
+      level1: true
+      title_vi: sudo ghi log ra file riêng
+    '35665':
+      rule: CISL-166
+      cis: 5.2.4
+      severity: high
+      attack:
+      - T1548.003
+      severity_source: 'sudo NOPASSWD cho phép leo quyền'
+      level1: true
+      title_vi: ''
+    '35666':
+      rule: CISL-167
+      cis: 5.2.5
+      severity: high
+      attack:
+      - T1548.003
+      severity_source: file nhóm
+      level1: true
+      title_vi: Không tắt xác thực lại của sudo (!authenticate)
+    '35667':
+      rule: CISL-168
+      cis: 5.2.6
+      severity: low
+      attack:
+      - T1548.003
+      severity_source: file nhóm
+      level1: true
+      title_vi: sudo timestamp_timeout không quá 15 phút
+    '35668':
+      rule: CISL-169
+      cis: 5.2.7
+      severity: medium
+      attack:
+      - T1548.003
+      severity_source: file nhóm
+      level1: true
+      title_vi: Lệnh su chỉ cho nhóm rỗng (pam_wheel)
+    '35669':
+      rule: CISL-170
+      cis: 5.3.1.1
+      severity: low
+      attack:
+      - T1068
+      severity_source: file nhóm
+      level1: true
+      title_vi: Gói PAM (libpam-runtime) đủ mới
+    '35670':
+      rule: CISL-171
+      cis: 5.3.1.2
+      severity: low
+      attack:
+      - T1068
+      severity_source: file nhóm
+      level1: true
+      title_vi: Gói libpam-modules đủ mới
+    '35671':
+      rule: CISL-172
+      cis: 5.3.1.3
+      severity: medium
+      attack:
+      - T1110
+      severity_source: file nhóm
+      level1: true
+      title_vi: Gói libpam-pwquality được cài
+    '35672':
+      rule: CISL-173
+      cis: 5.3.2.1
+      severity: medium
+      attack:
+      - T1110
+      severity_source: file nhóm
+      level1: true
+      title_vi: pam_unix được bật trong PAM
+    '35673':
+      rule: CISL-174
+      cis: 5.3.2.2
+      severity: medium
+      attack:
+      - T1110
+      severity_source: file nhóm
+      level1: true
+      title_vi: pam_faillock được bật trong PAM
+    '35674':
+      rule: CISL-175
+      cis: 5.3.2.3
+      severity: medium
+      attack:
+      - T1110
+      severity_source: file nhóm
+      level1: true
+      title_vi: pam_pwquality được bật trong PAM
+    '35675':
+      rule: CISL-176
+      cis: 5.3.2.4
+      severity: medium
+      attack:
+      - T1110
+      severity_source: file nhóm
+      level1: true
+      title_vi: pam_pwhistory được bật trong PAM
+    '35676':
+      rule: CISL-177
+      cis: 5.3.3.1.1
+      severity: medium
+      attack:
+      - T1110
+      severity_source: file nhóm
+      level1: true
+      title_vi: Khoá tài khoản sau tối đa 5 lần đăng nhập sai
+    '35677':
+      rule: CISL-178
+      cis: 5.3.3.1.2
+      severity: low
+      attack:
+      - T1110
+      severity_source: file nhóm
+      level1: true
+      title_vi: Thời gian mở khoá 0 hoặc từ 900 giây
+    '35678':
+      rule: CISL-179
+      cis: 5.3.3.1.3
+      severity: medium
+      attack:
+      - T1110
+      severity_source: 'Chính sách khoá/độ phức tạp mật khẩu: chống dò mật khẩu'
+      level1: false
+      title_vi: ''
+    '35679':
+      rule: CISL-180
+      cis: 5.3.3.2.1
+      severity: low
+      attack:
+      - T1110
+      severity_source: file nhóm
+      level1: true
+      title_vi: Mật khẩu mới khác mật khẩu cũ ít nhất 2 ký tự
+    '35680':
+      rule: CISL-181
+      cis: 5.3.3.2.2
+      severity: medium
+      attack:
+      - T1110
+      severity_source: file nhóm
+      level1: true
+      title_vi: Mật khẩu dài tối thiểu 14 ký tự
+    '35681':
+      rule: CISL-182
+      cis: 5.3.3.2.3
+      severity: medium
+      attack:
+      - T1110
+      severity_source: 'Chính sách khoá/độ phức tạp mật khẩu: chống dò mật khẩu'
+      level1: false
+      title_vi: ''
+    '35682':
+      rule: CISL-183
+      cis: 5.3.3.2.4
+      severity: low
+      attack:
+      - T1110
+      severity_source: file nhóm
+      level1: true
+      title_vi: Mật khẩu không lặp một ký tự quá 3 lần
+    '35683':
+      rule: CISL-184
+      cis: 5.3.3.2.5
+      severity: low
+      attack:
+      - T1110
+      severity_source: file nhóm
+      level1: true
+      title_vi: Mật khẩu không có chuỗi tuần tự quá 3 ký tự
+    '35684':
+      rule: CISL-185
+      cis: 5.3.3.2.6
+      severity: low
+      attack:
+      - T1110
+      severity_source: file nhóm
+      level1: true
+      title_vi: Bật kiểm tra từ điển cho mật khẩu
+    '35685':
+      rule: CISL-186
+      cis: 5.3.3.2.7
+      severity: medium
+      attack:
+      - T1110
+      severity_source: file nhóm
+      level1: true
+      title_vi: pwquality bắt buộc (enforcing)
+    '35686':
+      rule: CISL-187
+      cis: 5.3.3.2.8
+      severity: low
+      attack:
+      - T1110
+      severity_source: file nhóm
+      level1: true
+      title_vi: pwquality áp dụng cả cho root
+    '35687':
+      rule: CISL-188
+      cis: 5.3.3.3.1
+      severity: low
+      attack:
+      - T1110
+      severity_source: file nhóm
+      level1: true
+      title_vi: Nhớ ít nhất 24 mật khẩu cũ
+    '35688':
+      rule: CISL-189
+      cis: 5.3.3.3.2
+      severity: low
+      attack:
+      - T1110
+      severity_source: file nhóm
+      level1: true
+      title_vi: pwhistory áp dụng cả cho root
+    '35689':
+      rule: CISL-190
+      cis: 5.3.3.3.3
+      severity: low
+      attack:
+      - T1110
+      severity_source: file nhóm
+      level1: true
+      title_vi: pam_pwhistory dùng use_authtok
+    '35690':
+      rule: CISL-191
+      cis: 5.3.3.4.1
+      severity: high
+      attack:
+      - T1110
+      severity_source: file nhóm
+      level1: true
+      title_vi: pam_unix không có tuỳ chọn nullok
+    '35691':
+      rule: CISL-192
+      cis: 5.3.3.4.2
+      severity: low
+      attack:
+      - T1110
+      severity_source: file nhóm
+      level1: true
+      title_vi: pam_unix không dùng tuỳ chọn remember
+    '35692':
+      rule: CISL-193
+      cis: 5.3.3.4.3
+      severity: medium
+      attack:
+      - T1110
+      severity_source: file nhóm
+      level1: true
+      title_vi: pam_unix băm mật khẩu bằng sha512 hoặc yescrypt
+    '35693':
+      rule: CISL-194
+      cis: 5.3.3.4.4
+      severity: low
+      attack:
+      - T1110
+      severity_source: file nhóm
+      level1: true
+      title_vi: pam_unix dùng use_authtok
+    '35694':
+      rule: CISL-195
+      cis: 5.4.1.1
+      severity: low
+      attack:
+      - T1110
+      severity_source: file nhóm
+      level1: true
+      title_vi: Mật khẩu hết hạn sau tối đa 365 ngày
+    '35695':
+      rule: CISL-196
+      cis: 5.4.1.2
+      severity: low
+      attack:
+      - T1078.003
+      severity_source: 'Vệ sinh tài khoản, tác động gián tiếp'
+      level1: false
+      title_vi: ''
+    '35696':
+      rule: CISL-197
+      cis: 5.4.1.3
+      severity: low
+      attack:
+      - T1110
+      severity_source: file nhóm
+      level1: true
+      title_vi: Cảnh báo hết hạn mật khẩu trước ít nhất 7 ngày
+    '35697':
+      rule: CISL-198
+      cis: 5.4.1.4
+      severity: medium
+      attack:
+      - T1110
+      severity_source: file nhóm
+      level1: true
+      title_vi: login.defs dùng thuật toán băm mạnh (SHA512/YESCRYPT)
+    '35698':
+      rule: CISL-199
+      cis: 5.4.1.5
+      severity: medium
+      attack:
+      - T1078.003
+      severity_source: file nhóm
+      level1: true
+      title_vi: Khoá tài khoản sau tối đa 45 ngày mật khẩu hết hạn
+    '35699':
+      rule: CISL-200
+      cis: 5.4.2.1
+      severity: critical
+      attack:
+      - T1078.003
+      severity_source: file nhóm
+      level1: true
+      title_vi: Chỉ root có UID 0
+    '35700':
+      rule: CISL-201
+      cis: 5.4.2.2
+      severity: high
+      attack:
+      - T1078.003
+      severity_source: file nhóm
+      level1: true
+      title_vi: Chỉ root (và tài khoản hệ thống chuẩn) có GID chính 0
+    '35701':
+      rule: CISL-202
+      cis: 5.4.2.3
+      severity: high
+      attack:
+      - T1078.003
+      severity_source: file nhóm
+      level1: true
+      title_vi: Chỉ nhóm root có GID 0
+    '35702':
+      rule: CISL-203
+      cis: 5.4.2.4
+      severity: medium
+      attack:
+      - T1078.003
+      severity_source: file nhóm
+      level1: true
+      title_vi: Tài khoản root có mật khẩu hoặc bị khoá
+    '35703':
+      rule: CISL-204
+      cis: 5.4.2.6
+      severity: low
+      attack:
+      - T1548.003
+      severity_source: file nhóm
+      level1: true
+      title_vi: umask của root từ 027 trở lên
+    '35704':
+      rule: CISL-205
+      cis: 5.4.3.1
+      severity: low
+      attack:
+      - T1078.003
+      severity_source: 'Vệ sinh tài khoản, tác động gián tiếp'
+      level1: false
+      title_vi: ''
+    '35705':
+      rule: CISL-206
+      cis: 5.4.3.2
+      severity: low
+      attack:
+      - T1078.003
+      severity_source: file nhóm
+      level1: true
+      title_vi: Phiên shell tự thoát sau tối đa 900 giây (TMOUT)
+    '35706':
+      rule: CISL-207
+      cis: 5.4.3.3
+      severity: low
+      attack:
+      - T1222.002
+      severity_source: file nhóm
+      level1: true
+      title_vi: umask mặc định từ 027 trở lên
+    '35707':
+      rule: CISL-208
+      cis: 6.1.1.1
+      severity: medium
+      attack:
+      - T1685.006
+      severity_source: file nhóm
+      level1: true
+      title_vi: journald đang chạy
+    '35708':
+      rule: CISL-209
+      cis: 6.1.1.3
+      severity: low
+      attack:
+      - T1685.006
+      severity_source: 'Cấu hình journald/rsyslog phụ'
+      level1: false
+      title_vi: ''
+    '35709':
+      rule: CISL-210
+      cis: 6.1.2.1.1
+      severity: low
+      attack:
+      - T1685.006
+      severity_source: 'Cấu hình journald/rsyslog phụ'
+      level1: false
+      title_vi: ''
+    '35710':
+      rule: CISL-211
+      cis: 6.1.2.1.2
+      severity: low
+      attack:
+      - T1685.006
+      severity_source: 'Cấu hình journald/rsyslog phụ'
+      level1: false
+      title_vi: ''
+    '35711':
+      rule: CISL-212
+      cis: 6.1.2.1.3
+      severity: low
+      attack:
+      - T1685.006
+      severity_source: 'Cấu hình journald/rsyslog phụ'
+      level1: false
+      title_vi: ''
+    '35712':
+      rule: CISL-213
+      cis: 6.1.2.1.4
+      severity: low
+      attack:
+      - T1685.006
+      severity_source: file nhóm
+      level1: true
+      title_vi: Dịch vụ systemd-journal-remote không được sử dụng
+    '35713':
+      rule: CISL-214
+      cis: 6.1.2.2
+      severity: low
+      attack:
+      - T1685.006
+      severity_source: 'Cấu hình journald/rsyslog phụ'
+      level1: false
+      title_vi: ''
+    '35714':
+      rule: CISL-215
+      cis: 6.1.2.3
+      severity: low
+      attack:
+      - T1685.006
+      severity_source: file nhóm
+      level1: true
+      title_vi: journald nén log
+    '35715':
+      rule: CISL-216
+      cis: 6.1.2.4
+      severity: low
+      attack:
+      - T1685.006
+      severity_source: file nhóm
+      level1: true
+      title_vi: journald lưu log bền vững
+    '35716':
+      rule: CISL-217
+      cis: 6.1.3.1
+      severity: low
+      attack:
+      - T1685.006
+      severity_source: 'Cấu hình journald/rsyslog phụ'
+      level1: false
+      title_vi: ''
+    '35717':
+      rule: CISL-218
+      cis: 6.1.3.2
+      severity: low
+      attack:
+      - T1685.006
+      severity_source: file nhóm
+      level1: true
+      title_vi: rsyslog được bật và đang chạy
+    '35718':
+      rule: CISL-219
+      cis: 6.1.3.3
+      severity: low
+      attack:
+      - T1685.006
+      severity_source: file nhóm
+      level1: true
+      title_vi: journald chuyển log sang rsyslog
+    '35719':
+      rule: CISL-220
+      cis: 6.1.3.4
+      severity: low
+      attack:
+      - T1685.006
+      severity_source: file nhóm
+      level1: true
+      title_vi: rsyslog tạo file log với quyền 0640 hoặc chặt hơn
+    '35720':
+      rule: CISL-221
+      cis: 6.1.3.6
+      severity: medium
+      attack:
+      - T1685.006
+      severity_source: 'Gửi log ra máy tập trung: kẻ tấn công không xoá được dấu vết'
+      level1: false
+      title_vi: ''
+    '35721':
+      rule: CISL-222
+      cis: 6.1.3.7
+      severity: medium
+      attack:
+      - T1685.006
+      severity_source: file nhóm
+      level1: true
+      title_vi: rsyslog không nhận log từ máy khác
+    '35722':
+      rule: CISL-223
+      cis: 6.1.4.1
+      severity: medium
+      attack:
+      - T1685.006
+      severity_source: file nhóm
+      level1: true
+      title_vi: Quyền các file log trong /var/log chặt chẽ
+    '35723':
+      rule: CISL-224
+      cis: 6.2.1.1
+      severity: medium
+      attack:
+      - T1685.006
+      severity_source: 'Không có auditd thì không điều tra được sự cố'
+      level1: false
+      title_vi: ''
+    '35724':
+      rule: CISL-225
+      cis: 6.2.1.2
+      severity: medium
+      attack:
+      - T1685.006
+      severity_source: 'Không có auditd thì không điều tra được sự cố'
+      level1: false
+      title_vi: ''
+    '35725':
+      rule: CISL-226
+      cis: 6.2.1.3
+      severity: low
+      attack:
+      - T1685.006
+      severity_source: 'Chi tiết cấu hình audit, tác động gián tiếp'
+      level1: false
+      title_vi: ''
+    '35726':
+      rule: CISL-227
+      cis: 6.2.1.4
+      severity: low
+      attack:
+      - T1685.006
+      severity_source: 'Chi tiết cấu hình audit, tác động gián tiếp'
+      level1: false
+      title_vi: ''
+    '35727':
+      rule: CISL-228
+      cis: 6.2.2.1
+      severity: low
+      attack:
+      - T1685.006
+      severity_source: 'Chi tiết cấu hình audit, tác động gián tiếp'
+      level1: false
+      title_vi: ''
+    '35728':
+      rule: CISL-229
+      cis: 6.2.2.2
+      severity: low
+      attack:
+      - T1685.006
+      severity_source: 'Chi tiết cấu hình audit, tác động gián tiếp'
+      level1: false
+      title_vi: ''
+    '35729':
+      rule: CISL-230
+      cis: 6.2.2.3
+      severity: low
+      attack:
+      - T1685.006
+      severity_source: 'Chi tiết cấu hình audit, tác động gián tiếp'
+      level1: false
+      title_vi: ''
+    '35730':
+      rule: CISL-231
+      cis: 6.2.2.4
+      severity: low
+      attack:
+      - T1685.006
+      severity_source: 'Chi tiết cấu hình audit, tác động gián tiếp'
+      level1: false
+      title_vi: ''
+    '35731':
+      rule: CISL-232
+      cis: 6.2.3.1
+      severity: medium
+      attack:
+      - T1685.006
+      severity_source: 'Luật audit cho thao tác đặc quyền/tài khoản/đăng nhập: dấu vết then chốt khi điều tra'
+      level1: false
+      title_vi: ''
+    '35732':
+      rule: CISL-233
+      cis: 6.2.3.2
+      severity: medium
+      attack:
+      - T1685.006
+      severity_source: 'Luật audit cho thao tác đặc quyền/tài khoản/đăng nhập: dấu vết then chốt khi điều tra'
+      level1: false
+      title_vi: ''
+    '35733':
+      rule: CISL-234
+      cis: 6.2.3.3
+      severity: medium
+      attack:
+      - T1685.006
+      severity_source: 'Luật audit cho thao tác đặc quyền/tài khoản/đăng nhập: dấu vết then chốt khi điều tra'
+      level1: false
+      title_vi: ''
+    '35734':
+      rule: CISL-235
+      cis: 6.2.3.4
+      severity: low
+      attack:
+      - T1685.006
+      severity_source: 'Chi tiết cấu hình audit, tác động gián tiếp'
+      level1: false
+      title_vi: ''
+    '35735':
+      rule: CISL-236
+      cis: 6.2.3.5
+      severity: low
+      attack:
+      - T1685.006
+      severity_source: 'Chi tiết cấu hình audit, tác động gián tiếp'
+      level1: false
+      title_vi: ''
+    '35736':
+      rule: CISL-237
+      cis: 6.2.3.7
+      severity: low
+      attack:
+      - T1685.006
+      severity_source: 'Chi tiết cấu hình audit, tác động gián tiếp'
+      level1: false
+      title_vi: ''
+    '35737':
+      rule: CISL-238
+      cis: 6.2.3.8
+      severity: medium
+      attack:
+      - T1685.006
+      severity_source: 'Luật audit cho thao tác đặc quyền/tài khoản/đăng nhập: dấu vết then chốt khi điều tra'
+      level1: false
+      title_vi: ''
+    '35738':
+      rule: CISL-239
+      cis: 6.2.3.9
+      severity: low
+      attack:
+      - T1685.006
+      severity_source: 'Chi tiết cấu hình audit, tác động gián tiếp'
+      level1: false
+      title_vi: ''
+    '35739':
+      rule: CISL-240
+      cis: 6.2.3.10
+      severity: low
+      attack:
+      - T1685.006
+      severity_source: 'Chi tiết cấu hình audit, tác động gián tiếp'
+      level1: false
+      title_vi: ''
+    '35740':
+      rule: CISL-241
+      cis: 6.2.3.11
+      severity: medium
+      attack:
+      - T1685.006
+      severity_source: 'Luật audit cho thao tác đặc quyền/tài khoản/đăng nhập: dấu vết then chốt khi điều tra'
+      level1: false
+      title_vi: ''
+    '35741':
+      rule: CISL-242
+      cis: 6.2.3.12
+      severity: medium
+      attack:
+      - T1685.006
+      severity_source: 'Luật audit cho thao tác đặc quyền/tài khoản/đăng nhập: dấu vết then chốt khi điều tra'
+      level1: false
+      title_vi: ''
+    '35742':
+      rule: CISL-243
+      cis: 6.2.3.13
+      severity: low
+      attack:
+      - T1685.006
+      severity_source: 'Chi tiết cấu hình audit, tác động gián tiếp'
+      level1: false
+      title_vi: ''
+    '35743':
+      rule: CISL-244
+      cis: 6.2.3.14
+      severity: low
+      attack:
+      - T1685.006
+      severity_source: 'Chi tiết cấu hình audit, tác động gián tiếp'
+      level1: false
+      title_vi: ''
+    '35744':
+      rule: CISL-245
+      cis: 6.2.3.15
+      severity: low
+      attack:
+      - T1685.006
+      severity_source: 'Chi tiết cấu hình audit, tác động gián tiếp'
+      level1: false
+      title_vi: ''
+    '35745':
+      rule: CISL-246
+      cis: 6.2.3.16
+      severity: low
+      attack:
+      - T1685.006
+      severity_source: 'Chi tiết cấu hình audit, tác động gián tiếp'
+      level1: false
+      title_vi: ''
+    '35746':
+      rule: CISL-247
+      cis: 6.2.3.17
+      severity: low
+      attack:
+      - T1685.006
+      severity_source: 'Chi tiết cấu hình audit, tác động gián tiếp'
+      level1: false
+      title_vi: ''
+    '35747':
+      rule: CISL-248
+      cis: 6.2.3.18
+      severity: low
+      attack:
+      - T1685.006
+      severity_source: 'Chi tiết cấu hình audit, tác động gián tiếp'
+      level1: false
+      title_vi: ''
+    '35748':
+      rule: CISL-249
+      cis: 6.2.3.19
+      severity: medium
+      attack:
+      - T1685.006
+      severity_source: 'Luật audit cho thao tác đặc quyền/tài khoản/đăng nhập: dấu vết then chốt khi điều tra'
+      level1: false
+      title_vi: ''
+    '35749':
+      rule: CISL-250
+      cis: 6.2.3.20
+      severity: medium
+      attack:
+      - T1685.006
+      severity_source: 'Luật audit cho thao tác đặc quyền/tài khoản/đăng nhập: dấu vết then chốt khi điều tra'
+      level1: false
+      title_vi: ''
+    '35750':
+      rule: CISL-251
+      cis: 6.2.3.21
+      severity: low
+      attack:
+      - T1685.006
+      severity_source: 'Chi tiết cấu hình audit, tác động gián tiếp'
+      level1: false
+      title_vi: ''
+    '35751':
+      rule: CISL-252
+      cis: 6.2.4.3
+      severity: low
+      attack:
+      - T1685.006
+      severity_source: 'Chi tiết cấu hình audit, tác động gián tiếp'
+      level1: false
+      title_vi: ''
+    '35752':
+      rule: CISL-253
+      cis: 6.2.4.5
+      severity: low
+      attack:
+      - T1685.006
+      severity_source: 'Chi tiết cấu hình audit, tác động gián tiếp'
+      level1: false
+      title_vi: ''
+    '35753':
+      rule: CISL-254
+      cis: 6.2.4.6
+      severity: low
+      attack:
+      - T1685.006
+      severity_source: 'Chi tiết cấu hình audit, tác động gián tiếp'
+      level1: false
+      title_vi: ''
+    '35754':
+      rule: CISL-255
+      cis: 6.2.4.7
+      severity: low
+      attack:
+      - T1685.006
+      severity_source: 'Chi tiết cấu hình audit, tác động gián tiếp'
+      level1: false
+      title_vi: ''
+    '35755':
+      rule: CISL-256
+      cis: 6.2.4.8
+      severity: low
+      attack:
+      - T1685.006
+      severity_source: 'Chi tiết cấu hình audit, tác động gián tiếp'
+      level1: false
+      title_vi: ''
+    '35756':
+      rule: CISL-257
+      cis: 6.2.4.9
+      severity: low
+      attack:
+      - T1685.006
+      severity_source: 'Chi tiết cấu hình audit, tác động gián tiếp'
+      level1: false
+      title_vi: ''
+    '35757':
+      rule: CISL-258
+      cis: 6.2.4.10
+      severity: low
+      attack:
+      - T1685.006
+      severity_source: 'Chi tiết cấu hình audit, tác động gián tiếp'
+      level1: false
+      title_vi: ''
+    '35758':
+      rule: CISL-259
+      cis: 6.3.1
+      severity: medium
+      attack:
+      - T1685.006
+      severity_source: file nhóm
+      level1: true
+      title_vi: Gói AIDE được cài
+    '35759':
+      rule: CISL-260
+      cis: 6.3.2
+      severity: low
+      attack:
+      - T1685.006
+      severity_source: file nhóm
+      level1: true
+      title_vi: Kiểm tra toàn vẹn AIDE chạy định kỳ
+    '35760':
+      rule: CISL-261
+      cis: 6.3.3
+      severity: low
+      attack:
+      - T1685.006
+      severity_source: 'Chi tiết cấu hình audit, tác động gián tiếp'
+      level1: false
+      title_vi: ''
+    '35761':
+      rule: CISL-262
+      cis: 7.1.1
+      severity: medium
+      attack:
+      - T1222.002
+      severity_source: file nhóm
+      level1: true
+      title_vi: Quyền truy cập /etc/passwd chặt chẽ
+    '35762':
+      rule: CISL-263
+      cis: 7.1.2
+      severity: medium
+      attack:
+      - T1222.002
+      severity_source: file nhóm
+      level1: true
+      title_vi: Quyền truy cập /etc/passwd- chặt chẽ
+    '35763':
+      rule: CISL-264
+      cis: 7.1.3
+      severity: medium
+      attack:
+      - T1222.002
+      severity_source: file nhóm
+      level1: true
+      title_vi: Quyền truy cập /etc/group chặt chẽ
+    '35764':
+      rule: CISL-265
+      cis: 7.1.4
+      severity: medium
+      attack:
+      - T1222.002
+      severity_source: file nhóm
+      level1: true
+      title_vi: Quyền truy cập /etc/group- chặt chẽ
+    '35765':
+      rule: CISL-266
+      cis: 7.1.5
+      severity: high
+      attack:
+      - T1222.002
+      severity_source: file nhóm
+      level1: true
+      title_vi: Quyền truy cập /etc/shadow chặt chẽ
+    '35766':
+      rule: CISL-267
+      cis: 7.1.6
+      severity: medium
+      attack:
+      - T1222.002
+      severity_source: file nhóm
+      level1: true
+      title_vi: Quyền truy cập /etc/shadow- chặt chẽ
+    '35767':
+      rule: CISL-268
+      cis: 7.1.7
+      severity: high
+      attack:
+      - T1222.002
+      severity_source: file nhóm
+      level1: true
+      title_vi: Quyền truy cập /etc/gshadow chặt chẽ
+    '35768':
+      rule: CISL-269
+      cis: 7.1.8
+      severity: medium
+      attack:
+      - T1222.002
+      severity_source: file nhóm
+      level1: true
+      title_vi: Quyền truy cập /etc/gshadow- chặt chẽ
+    '35769':
+      rule: CISL-270
+      cis: 7.1.9
+      severity: medium
+      attack:
+      - T1222.002
+      severity_source: file nhóm
+      level1: true
+      title_vi: Quyền truy cập /etc/shells chặt chẽ
+    '35770':
+      rule: CISL-271
+      cis: 7.1.10
+      severity: medium
+      attack:
+      - T1222.002
+      severity_source: file nhóm
+      level1: true
+      title_vi: Quyền truy cập /etc/security/opasswd chặt chẽ
+    '35771':
+      rule: CISL-272
+      cis: 7.2.1
+      severity: high
+      attack:
+      - T1078.003
+      severity_source: file nhóm
+      level1: true
+      title_vi: Mọi tài khoản trong /etc/passwd dùng mật khẩu shadow
+    '35772':
+      rule: CISL-273
+      cis: 7.2.2
+      severity: critical
+      attack:
+      - T1078.003
+      severity_source: file nhóm
+      level1: true
+      title_vi: Không tài khoản nào có trường mật khẩu rỗng
+    '35773':
+      rule: CISL-274
+      cis: 7.2.3
+      severity: low
+      attack:
+      - T1078.003
+      severity_source: file nhóm
+      level1: true
+      title_vi: Mọi nhóm chính trong /etc/passwd tồn tại trong /etc/group
+    '35774':
+      rule: CISL-275
+      cis: 7.2.4
+      severity: medium
+      attack:
+      - T1078.003
+      severity_source: file nhóm
+      level1: true
+      title_vi: Nhóm shadow không có thành viên
+    '35775':
+      rule: CISL-276
+      cis: 7.2.5
+      severity: high
+      attack:
+      - T1078.003
+      severity_source: file nhóm
+      level1: true
+      title_vi: Không có UID trùng
+    '35776':
+      rule: CISL-277
+      cis: 7.2.6
+      severity: medium
+      attack:
+      - T1078.003
+      severity_source: file nhóm
+      level1: true
+      title_vi: Không có GID trùng
+    '35777':
+      rule: CISL-278
+      cis: 7.2.7
+      severity: high
+      attack:
+      - T1078.003
+      severity_source: file nhóm
+      level1: true
+      title_vi: Không có tên người dùng trùng
+    '35778':
+      rule: CISL-279
+      cis: 7.2.8
+      severity: medium
+      attack:
+      - T1078.003
+      severity_source: file nhóm
+      level1: true
+      title_vi: Không có tên nhóm trùng
+  cis_win10_enterprise:
+    '15500':
+      rule: CISW-001
+      cis: 1.1.1
+      severity: medium
+      attack:
+      - T1110
+      severity_source: file nhóm
+      level1: true
+      title_vi: Chính sách 'Enforce password history' đặt là '24 or more password(s)'
+    '15501':
+      rule: CISW-002
+      cis: 1.1.2
+      severity: medium
+      attack:
+      - T1110
+      severity_source: file nhóm
+      level1: true
+      title_vi: Chính sách 'Maximum password age' đặt là '365 or fewer days, but not 0'
+    '15502':
+      rule: CISW-003
+      cis: 1.1.3
+      severity: medium
+      attack:
+      - T1110
+      severity_source: file nhóm
+      level1: true
+      title_vi: Chính sách 'Minimum password age' đặt là '1 or more day(s)'
+    '15503':
+      rule: CISW-004
+      cis: 1.1.4
+      severity: high
+      attack:
+      - T1110
+      severity_source: file nhóm
+      level1: true
+      title_vi: Chính sách 'Minimum password length' đặt là '14 or more character(s)'
+    '15505':
+      rule: CISW-005
+      cis: 1.1.6
+      severity: medium
+      attack:
+      - T1110
+      severity_source: file nhóm
+      level1: true
+      title_vi: Chính sách 'Relax minimum password length limits' đặt là 'Enabled'
+    '15506':
+      rule: CISW-006
+      cis: 1.2.1
+      severity: medium
+      attack:
+      - T1110
+      severity_source: file nhóm
+      level1: true
+      title_vi: Chính sách 'Account lockout duration' đặt là '15 or more minute(s)'
+    '15507':
+      rule: CISW-007
+      cis: 1.2.2
+      severity: high
+      attack:
+      - T1110
+      severity_source: file nhóm
+      level1: true
+      title_vi: Chính sách 'Account lockout threshold' đặt là '5 or fewer invalid logon attempt(s), but not 0'
+    '15508':
+      rule: CISW-008
+      cis: 1.2.4
+      severity: medium
+      attack:
+      - T1110
+      severity_source: file nhóm
+      level1: true
+      title_vi: Chính sách 'Reset account lockout counter after' đặt là '15 or more minute(s)'
+    '15510':
+      rule: CISW-009
+      cis: 2.3.1.1
+      severity: medium
+      attack:
+      - T1078.003
+      severity_source: file nhóm
+      level1: true
+      title_vi: 'Chính sách ''Accounts: Block Microsoft accounts'' đặt là ''Users can''t add or log on with Microsoft accounts'''
+    '15511':
+      rule: CISW-010
+      cis: 2.3.1.2
+      severity: high
+      attack:
+      - T1078.003
+      severity_source: file nhóm
+      level1: true
+      title_vi: 'Chính sách ''Accounts: Guest account status'' đặt là ''Disabled'''
+    '15512':
+      rule: CISW-011
+      cis: 2.3.1.3
+      severity: high
+      attack:
+      - T1078.003
+      severity_source: file nhóm
+      level1: true
+      title_vi: 'Chính sách ''Accounts: Limit local account use of blank passwords to console logon only'' đặt là ''Enabled'''
+    '15513':
+      rule: CISW-012
+      cis: 2.3.1.4
+      severity: medium
+      attack:
+      - T1078.003
+      severity_source: file nhóm
+      level1: true
+      title_vi: 'Chính sách ''Accounts: Rename administrator account'' cấu hình theo CIS'
+    '15514':
+      rule: CISW-013
+      cis: 2.3.1.5
+      severity: medium
+      attack:
+      - T1078.003
+      severity_source: file nhóm
+      level1: true
+      title_vi: 'Chính sách ''Accounts: Rename guest account'' cấu hình theo CIS'
+    '15516':
+      rule: CISW-014
+      cis: 2.3.2.2
+      severity: medium
+      attack:
+      - T1685.001
+      severity_source: file nhóm
+      level1: true
+      title_vi: 'Chính sách ''Audit: Shut down system immediately if unable to log security audits'' đặt là ''Disabled'''
+    '15518':
+      rule: CISW-015
+      cis: 2.3.4.1
+      severity: medium
+      attack:
+      - T1021.002
+      - T1557
+      severity_source: 'Cài driver máy in là đường leo thang đặc quyền (PrintNightmare)'
+      level1: false
+      title_vi: ''
+    '15519':
+      rule: CISW-016
+      cis: 2.3.6.1
+      severity: medium
+      attack:
+      - T1021.002
+      - T1557
+      severity_source: file nhóm
+      level1: true
+      title_vi: 'Chính sách ''Domain member: Digitally encrypt or sign secure channel data (always)'' đặt là ''Enabled'''
+    '15520':
+      rule: CISW-017
+      cis: 2.3.6.2
+      severity: medium
+      attack:
+      - T1021.002
+      - T1557
+      severity_source: file nhóm
+      level1: true
+      title_vi: 'Chính sách ''Domain member: Digitally encrypt secure channel data (when possible)'' đặt là ''Enabled'''
+    '15521':
+      rule: CISW-018
+      cis: 2.3.6.3
+      severity: medium
+      attack:
+      - T1021.002
+      - T1557
+      severity_source: file nhóm
+      level1: true
+      title_vi: 'Chính sách ''Domain member: Digitally sign secure channel data (when possible)'' đặt là ''Enabled'''
+    '15522':
+      rule: CISW-019
+      cis: 2.3.6.4
+      severity: medium
+      attack:
+      - T1021.002
+      - T1557
+      severity_source: file nhóm
+      level1: true
+      title_vi: 'Chính sách ''Domain member: Disable machine account password changes'' đặt là ''Disabled'''
+    '15523':
+      rule: CISW-020
+      cis: 2.3.6.5
+      severity: medium
+      attack:
+      - T1021.002
+      - T1557
+      severity_source: file nhóm
+      level1: true
+      title_vi: 'Chính sách ''Domain member: Maximum machine account password age'' đặt là ''30 or fewer days, but not 0'''
+    '15524':
+      rule: CISW-021
+      cis: 2.3.6.6
+      severity: medium
+      attack:
+      - T1021.002
+      - T1557
+      severity_source: file nhóm
+      level1: true
+      title_vi: 'Chính sách ''Domain member: Require strong (Windows 2000 or later) session key'' đặt là ''Enabled'''
+    '15525':
+      rule: CISW-022
+      cis: 2.3.7.1
+      severity: medium
+      attack:
+      - T1078.003
+      severity_source: file nhóm
+      level1: true
+      title_vi: 'Chính sách ''Interactive logon: Do not require CTRL+ALT+DEL'' đặt là ''Disabled'''
+    '15526':
+      rule: CISW-023
+      cis: 2.3.7.2
+      severity: medium
+      attack:
+      - T1078.003
+      severity_source: file nhóm
+      level1: true
+      title_vi: 'Chính sách ''Interactive logon: Don''t display last signed-in'' đặt là ''Enabled'''
+    '15527':
+      rule: CISW-024
+      cis: 2.3.7.3
+      severity: medium
+      attack:
+      - T1021.002
+      - T1557
+      severity_source: 'Khoá tài khoản máy sau nhiều lần nhập sai: chống dò mật khẩu'
+      level1: false
+      title_vi: ''
+    '15528':
+      rule: CISW-025
+      cis: 2.3.7.4
+      severity: medium
+      attack:
+      - T1078.003
+      severity_source: file nhóm
+      level1: true
+      title_vi: 'Chính sách ''Interactive logon: Machine inactivity limit'' đặt là ''900 or fewer second(s), but not 0'''
+    '15529':
+      rule: CISW-026
+      cis: 2.3.7.5
+      severity: low
+      attack:
+      - T1078.003
+      severity_source: file nhóm
+      level1: true
+      title_vi: 'Chính sách ''Interactive logon: Message text for users attempting to log on'' cấu hình theo CIS'
+    '15530':
+      rule: CISW-027
+      cis: 2.3.7.6
+      severity: low
+      attack:
+      - T1078.003
+      severity_source: file nhóm
+      level1: true
+      title_vi: 'Chính sách ''Interactive logon: Message title for users attempting to log on'' cấu hình theo CIS'
+    '15531':
+      rule: CISW-028
+      cis: 2.3.7.7
+      severity: medium
+      attack:
+      - T1021.002
+      - T1557
+      severity_source: 'Bộ nhớ đệm đăng nhập lưu băm thông tin xác thực trên máy'
+      level1: false
+      title_vi: ''
+    '15532':
+      rule: CISW-029
+      cis: 2.3.7.8
+      severity: medium
+      attack:
+      - T1078.003
+      severity_source: file nhóm
+      level1: true
+      title_vi: 'Chính sách ''Interactive logon: Prompt user to change password before expiration'' đặt là ''between 5 and 14 days'''
+    '15533':
+      rule: CISW-030
+      cis: 2.3.7.9
+      severity: medium
+      attack:
+      - T1078.003
+      severity_source: file nhóm
+      level1: true
+      title_vi: 'Chính sách ''Interactive logon: Smart card removal behavior'' đặt là ''Lock Workstation or higher'''
+    '15534':
+      rule: CISW-031
+      cis: 2.3.8.1
+      severity: high
+      attack:
+      - T1021.002
+      - T1557
+      severity_source: file nhóm
+      level1: true
+      title_vi: 'Chính sách ''Microsoft network client: Digitally sign communications (always)'' đặt là ''Enabled'''
+    '15535':
+      rule: CISW-032
+      cis: 2.3.8.2
+      severity: medium
+      attack:
+      - T1021.002
+      - T1557
+      severity_source: file nhóm
+      level1: true
+      title_vi: 'Chính sách ''Microsoft network client: Digitally sign communications (if server agrees)'' đặt là ''Enabled'''
+    '15536':
+      rule: CISW-033
+      cis: 2.3.8.3
+      severity: high
+      attack:
+      - T1021.002
+      - T1557
+      severity_source: file nhóm
+      level1: true
+      title_vi: 'Chính sách ''Microsoft network client: Send unencrypted password to third-party SMB servers'' đặt là ''Disabled'''
+    '15537':
+      rule: CISW-034
+      cis: 2.3.9.1
+      severity: medium
+      attack:
+      - T1021.002
+      - T1557
+      severity_source: file nhóm
+      level1: true
+      title_vi: 'Chính sách ''Microsoft network server: Amount of idle time required before suspending session'' đặt là ''15 or fewer minute(s)'''
+    '15538':
+      rule: CISW-035
+      cis: 2.3.9.2
+      severity: high
+      attack:
+      - T1021.002
+      - T1557
+      severity_source: file nhóm
+      level1: true
+      title_vi: 'Chính sách ''Microsoft network server: Digitally sign communications (always)'' đặt là ''Enabled'''
+    '15539':
+      rule: CISW-036
+      cis: 2.3.9.3
+      severity: medium
+      attack:
+      - T1021.002
+      - T1557
+      severity_source: file nhóm
+      level1: true
+      title_vi: 'Chính sách ''Microsoft network server: Digitally sign communications (if client agrees)'' đặt là ''Enabled'''
+    '15540':
+      rule: CISW-037
+      cis: 2.3.9.4
+      severity: medium
+      attack:
+      - T1021.002
+      - T1557
+      severity_source: file nhóm
+      level1: true
+      title_vi: 'Chính sách ''Microsoft network server: Disconnect clients when logon hours expire'' đặt là ''Enabled'''
+    '15541':
+      rule: CISW-038
+      cis: 2.3.9.5
+      severity: medium
+      attack:
+      - T1021.002
+      - T1557
+      severity_source: file nhóm
+      level1: true
+      title_vi: 'Chính sách ''Microsoft network server: Server SPN target name validation level'' đặt là ''Accept if provided by client or higher'''
+    '15543':
+      rule: CISW-039
+      cis: 2.3.10.2
+      severity: high
+      attack:
+      - T1021.002
+      - T1557
+      severity_source: file nhóm
+      level1: true
+      title_vi: 'Chính sách ''Network access: Do not allow anonymous enumeration of SAM accounts'' đặt là ''Enabled'''
+    '15544':
+      rule: CISW-040
+      cis: 2.3.10.3
+      severity: high
+      attack:
+      - T1021.002
+      - T1557
+      severity_source: file nhóm
+      level1: true
+      title_vi: 'Chính sách ''Network access: Do not allow anonymous enumeration of SAM accounts and shares'' đặt là ''Enabled'''
+    '15545':
+      rule: CISW-041
+      cis: 2.3.10.4
+      severity: medium
+      attack:
+      - T1021.002
+      - T1557
+      severity_source: file nhóm
+      level1: true
+      title_vi: 'Chính sách ''Network access: Do not allow storage of passwords and credentials for network authentication'' đặt là ''Enabled'''
+    '15546':
+      rule: CISW-042
+      cis: 2.3.10.5
+      severity: high
+      attack:
+      - T1021.002
+      - T1557
+      severity_source: file nhóm
+      level1: true
+      title_vi: 'Chính sách ''Network access: Let Everyone permissions apply to anonymous users'' đặt là ''Disabled'''
+    '15547':
+      rule: CISW-043
+      cis: 2.3.10.6
+      severity: medium
+      attack:
+      - T1021.002
+      - T1557
+      severity_source: file nhóm
+      level1: true
+      title_vi: 'Chính sách ''Network access: Named Pipes that can be accessed anonymously'' đặt là ''None'''
+    '15548':
+      rule: CISW-044
+      cis: 2.3.10.7
+      severity: medium
+      attack:
+      - T1021.002
+      - T1557
+      severity_source: file nhóm
+      level1: true
+      title_vi: 'Chính sách ''Network access: Remotely accessible registry paths'' cấu hình theo CIS'
+    '15549':
+      rule: CISW-045
+      cis: 2.3.10.8
+      severity: medium
+      attack:
+      - T1021.002
+      - T1557
+      severity_source: file nhóm
+      level1: true
+      title_vi: 'Chính sách ''Network access: Remotely accessible registry paths and sub-paths'' cấu hình theo CIS'
+    '15550':
+      rule: CISW-046
+      cis: 2.3.10.9
+      severity: medium
+      attack:
+      - T1021.002
+      - T1557
+      severity_source: file nhóm
+      level1: true
+      title_vi: 'Chính sách ''Network access: Restrict anonymous access to Named Pipes and Shares'' đặt là ''Enabled'''
+    '15551':
+      rule: CISW-047
+      cis: 2.3.10.10
+      severity: medium
+      attack:
+      - T1021.002
+      - T1557
+      severity_source: file nhóm
+      level1: true
+      title_vi: 'Chính sách ''Network access: Restrict clients allowed to make remote calls to SAM'' đặt là ''Administrators: Remote Access: Allow'''
+    '15552':
+      rule: CISW-048
+      cis: 2.3.10.11
+      severity: medium
+      attack:
+      - T1021.002
+      - T1557
+      severity_source: file nhóm
+      level1: true
+      title_vi: 'Chính sách ''Network access: Shares that can be accessed anonymously'' đặt là ''None'''
+    '15553':
+      rule: CISW-049
+      cis: 2.3.10.12
+      severity: medium
+      attack:
+      - T1021.002
+      - T1557
+      severity_source: file nhóm
+      level1: true
+      title_vi: 'Chính sách ''Network access: Sharing and security model for local accounts'' đặt là ''Classic - local users authenticate as themselves'''
+    '15554':
+      rule: CISW-050
+      cis: 2.3.11.1
+      severity: medium
+      attack:
+      - T1021.002
+      - T1557
+      severity_source: file nhóm
+      level1: true
+      title_vi: 'Chính sách ''Network security: Allow Local System to use computer identity for NTLM'' đặt là ''Enabled'''
+    '15555':
+      rule: CISW-051
+      cis: 2.3.11.2
+      severity: medium
+      attack:
+      - T1021.002
+      - T1557
+      severity_source: file nhóm
+      level1: true
+      title_vi: 'Chính sách ''Network security: Allow LocalSystem NULL session fallback'' đặt là ''Disabled'''
+    '15556':
+      rule: CISW-052
+      cis: 2.3.11.3
+      severity: medium
+      attack:
+      - T1021.002
+      - T1557
+      severity_source: file nhóm
+      level1: true
+      title_vi: 'Chính sách ''Network Security: Allow PKU2U authentication requests to this computer to use online identities'' đặt là ''Disabled'''
+    '15558':
+      rule: CISW-053
+      cis: 2.3.11.5
+      severity: high
+      attack:
+      - T1021.002
+      - T1557
+      severity_source: file nhóm
+      level1: true
+      title_vi: 'Chính sách ''Network security: Do not store LAN Manager hash value on next password change'' đặt là ''Enabled'''
+    '15559':
+      rule: CISW-054
+      cis: 2.3.11.6
+      severity: low
+      attack:
+      - T1021.002
+      - T1557
+      severity_source: 'Thiết lập hardening bổ sung (Level 2/BitLocker/NG), tác động gián tiếp'
+      level1: false
+      title_vi: ''
+    '15560':
+      rule: CISW-055
+      cis: 2.3.11.7
+      severity: high
+      attack:
+      - T1021.002
+      - T1557
+      severity_source: file nhóm
+      level1: true
+      title_vi: 'Chính sách ''Network security: LAN Manager authentication level'' đặt là ''Send NTLMv2 response only. Refuse LM & NTLM'''
+    '15561':
+      rule: CISW-056
+      cis: 2.3.11.8
+      severity: medium
+      attack:
+      - T1021.002
+      - T1557
+      severity_source: file nhóm
+      level1: true
+      title_vi: 'Chính sách ''Network security: LDAP client signing requirements'' đặt là ''Negotiate signing or higher'''
+    '15896':
+      rule: CISW-057
+      cis: 2.3.11.11
+      severity: medium
+      attack:
+      - T1021.002
+      - T1557
+      severity_source: file nhóm
+      level1: true
+      title_vi: 'Chính sách ''Network security: Restrict NTLM: Audit Incoming NTLM Traffic'' đặt là ''Enable auditing for all accounts'''
+    '15897':
+      rule: CISW-058
+      cis: 2.3.11.12
+      severity: medium
+      attack:
+      - T1021.002
+      - T1557
+      severity_source: file nhóm
+      level1: true
+      title_vi: 'Chính sách ''Network security: Restrict NTLM: Outgoing NTLM traffic to remote servers'' đặt là ''Audit all or higher'''
+    '15565':
+      rule: CISW-059
+      cis: 2.3.15.1
+      severity: medium
+      attack:
+      - T1134
+      severity_source: file nhóm
+      level1: true
+      title_vi: 'Chính sách ''System objects: Require case insensitivity for non-Windows subsystems'' đặt là ''Enabled'''
+    '15566':
+      rule: CISW-060
+      cis: 2.3.15.2
+      severity: medium
+      attack:
+      - T1134
+      severity_source: file nhóm
+      level1: true
+      title_vi: 'Chính sách ''System objects: Strengthen default permissions of internal system objects (e.g. Symbolic Links)'' đặt là ''Enabled'''
+    '15567':
+      rule: CISW-061
+      cis: 2.3.17.1
+      severity: high
+      attack:
+      - T1134
+      severity_source: file nhóm
+      level1: true
+      title_vi: 'Chính sách ''User Account Control: Admin Approval Mode for the Built-in Administrator account'' đặt là ''Enabled'''
+    '15569':
+      rule: CISW-062
+      cis: 2.3.17.3
+      severity: medium
+      attack:
+      - T1134
+      severity_source: file nhóm
+      level1: true
+      title_vi: 'Chính sách ''User Account Control: Behavior of the elevation prompt for standard users'' đặt là ''Automatically deny elevation requests'''
+    '15570':
+      rule: CISW-063
+      cis: 2.3.17.4
+      severity: medium
+      attack:
+      - T1134
+      severity_source: file nhóm
+      level1: true
+      title_vi: 'Chính sách ''User Account Control: Detect application installations and prompt for elevation'' đặt là ''Enabled'''
+    '15571':
+      rule: CISW-064
+      cis: 2.3.17.5
+      severity: medium
+      attack:
+      - T1134
+      severity_source: file nhóm
+      level1: true
+      title_vi: 'Chính sách ''User Account Control: Only elevate UIAccess applications that are installed in secure locations'' đặt là ''Enabled'''
+    '15572':
+      rule: CISW-065
+      cis: 2.3.17.6
+      severity: high
+      attack:
+      - T1134
+      severity_source: file nhóm
+      level1: true
+      title_vi: 'Chính sách ''User Account Control: Run all administrators in Admin Approval Mode'' đặt là ''Enabled'''
+    '15573':
+      rule: CISW-066
+      cis: 2.3.17.7
+      severity: medium
+      attack:
+      - T1134
+      severity_source: file nhóm
+      level1: true
+      title_vi: 'Chính sách ''User Account Control: Switch to the secure desktop when prompting for elevation'' đặt là ''Enabled'''
+    '15574':
+      rule: CISW-067
+      cis: 2.3.17.8
+      severity: medium
+      attack:
+      - T1134
+      severity_source: file nhóm
+      level1: true
+      title_vi: 'Chính sách ''User Account Control: Virtualize file and registry write failures to per-user locations'' đặt là ''Enabled'''
+    '15575':
+      rule: CISW-068
+      cis: '5.1'
+      severity: low
+      attack:
+      - T1210
+      severity_source: 'Dịch vụ tiện ích không cần thiết; giảm bề mặt tấn công'
+      level1: false
+      title_vi: ''
+    '15576':
+      rule: CISW-069
+      cis: '5.2'
+      severity: low
+      attack:
+      - T1210
+      severity_source: 'Dịch vụ tiện ích không cần thiết; giảm bề mặt tấn công'
+      level1: false
+      title_vi: ''
+    '15898':
+      rule: CISW-070
+      cis: '5.3'
+      severity: medium
+      attack:
+      - T1210
+      severity_source: file nhóm
+      level1: true
+      title_vi: Chính sách 'Computer Browser (Browser)' đặt là 'Disabled or Not Installed'
+    '15577':
+      rule: CISW-071
+      cis: '5.4'
+      severity: low
+      attack:
+      - T1210
+      severity_source: 'Dịch vụ tiện ích không cần thiết; giảm bề mặt tấn công'
+      level1: false
+      title_vi: ''
+    '15578':
+      rule: CISW-072
+      cis: '5.6'
+      severity: low
+      attack:
+      - T1210
+      severity_source: 'Dịch vụ tiện ích không cần thiết; giảm bề mặt tấn công'
+      level1: false
+      title_vi: ''
+    '15579':
+      rule: CISW-073
+      cis: '5.7'
+      severity: medium
+      attack:
+      - T1210
+      severity_source: file nhóm
+      level1: true
+      title_vi: Chính sách 'IIS Admin Service (IISADMIN)' đặt là 'Disabled or Not Installed'
+    '15580':
+      rule: CISW-074
+      cis: '5.8'
+      severity: medium
+      attack:
+      - T1210
+      severity_source: file nhóm
+      level1: true
+      title_vi: Chính sách 'Infrared monitor service (irmon)' đặt là 'Disabled or Not Installed'
+    '15582':
+      rule: CISW-075
+      cis: '5.10'
+      severity: low
+      attack:
+      - T1210
+      severity_source: 'Dịch vụ tiện ích không cần thiết; giảm bề mặt tấn công'
+      level1: false
+      title_vi: ''
+    '15583':
+      rule: CISW-076
+      cis: '5.11'
+      severity: medium
+      attack:
+      - T1210
+      severity_source: file nhóm
+      level1: true
+      title_vi: Chính sách 'LxssManager (LxssManager)' đặt là 'Disabled or Not Installed'
+    '15584':
+      rule: CISW-077
+      cis: '5.12'
+      severity: medium
+      attack:
+      - T1210
+      severity_source: file nhóm
+      level1: true
+      title_vi: Chính sách 'Microsoft FTP Service (FTPSVC)' đặt là 'Disabled or Not Installed'
+    '15585':
+      rule: CISW-078
+      cis: '5.13'
+      severity: low
+      attack:
+      - T1210
+      severity_source: 'Dịch vụ tiện ích không cần thiết; giảm bề mặt tấn công'
+      level1: false
+      title_vi: ''
+    '15586':
+      rule: CISW-079
+      cis: '5.14'
+      severity: medium
+      attack:
+      - T1210
+      severity_source: file nhóm
+      level1: true
+      title_vi: Chính sách 'OpenSSH SSH Server (sshd)' đặt là 'Disabled or Not Installed'
+    '15587':
+      rule: CISW-080
+      cis: '5.15'
+      severity: low
+      attack:
+      - T1210
+      severity_source: 'Dịch vụ tiện ích không cần thiết; giảm bề mặt tấn công'
+      level1: false
+      title_vi: ''
+    '15588':
+      rule: CISW-081
+      cis: '5.16'
+      severity: low
+      attack:
+      - T1210
+      severity_source: 'Dịch vụ tiện ích không cần thiết; giảm bề mặt tấn công'
+      level1: false
+      title_vi: ''
+    '15589':
+      rule: CISW-082
+      cis: '5.17'
+      severity: low
+      attack:
+      - T1210
+      severity_source: 'Dịch vụ tiện ích không cần thiết; giảm bề mặt tấn công'
+      level1: false
+      title_vi: ''
+    '15590':
+      rule: CISW-083
+      cis: '5.18'
+      severity: low
+      attack:
+      - T1210
+      severity_source: 'Dịch vụ tiện ích không cần thiết; giảm bề mặt tấn công'
+      level1: false
+      title_vi: ''
+    '15591':
+      rule: CISW-084
+      cis: '5.19'
+      severity: medium
+      attack:
+      - T1210
+      severity_source: 'Print Spooler: lịch sử lỗ hổng leo thang/RCE (PrintNightmare)'
+      level1: false
+      title_vi: ''
+    '15592':
+      rule: CISW-085
+      cis: '5.20'
+      severity: low
+      attack:
+      - T1210
+      severity_source: 'Dịch vụ tiện ích không cần thiết; giảm bề mặt tấn công'
+      level1: false
+      title_vi: ''
+    '15593':
+      rule: CISW-086
+      cis: '5.21'
+      severity: low
+      attack:
+      - T1210
+      severity_source: 'Dịch vụ tiện ích không cần thiết; giảm bề mặt tấn công'
+      level1: false
+      title_vi: ''
+    '15594':
+      rule: CISW-087
+      cis: '5.22'
+      severity: medium
+      attack:
+      - T1210
+      severity_source: 'Dịch vụ RDP: điểm vào từ xa'
+      level1: false
+      title_vi: ''
+    '15595':
+      rule: CISW-088
+      cis: '5.23'
+      severity: medium
+      attack:
+      - T1210
+      severity_source: 'Dịch vụ RDP: điểm vào từ xa'
+      level1: false
+      title_vi: ''
+    '15596':
+      rule: CISW-089
+      cis: '5.24'
+      severity: low
+      attack:
+      - T1210
+      severity_source: 'Dịch vụ tiện ích không cần thiết; giảm bề mặt tấn công'
+      level1: false
+      title_vi: ''
+    '15597':
+      rule: CISW-090
+      cis: '5.25'
+      severity: medium
+      attack:
+      - T1210
+      severity_source: file nhóm
+      level1: true
+      title_vi: Chính sách 'Remote Procedure Call (RPC) Locator (RpcLocator)' đặt là 'Disabled'
+    '15598':
+      rule: CISW-091
+      cis: '5.26'
+      severity: medium
+      attack:
+      - T1210
+      severity_source: 'Remote Registry cho phép đọc/sửa registry từ xa'
+      level1: false
+      title_vi: ''
+    '15599':
+      rule: CISW-092
+      cis: '5.27'
+      severity: medium
+      attack:
+      - T1210
+      severity_source: file nhóm
+      level1: true
+      title_vi: Chính sách 'Routing and Remote Access (RemoteAccess)' đặt là 'Disabled'
+    '15600':
+      rule: CISW-093
+      cis: '5.28'
+      severity: medium
+      attack:
+      - T1210
+      severity_source: 'Máy trạm chia sẻ SMB: bề mặt di chuyển ngang'
+      level1: false
+      title_vi: ''
+    '15601':
+      rule: CISW-094
+      cis: '5.29'
+      severity: medium
+      attack:
+      - T1210
+      severity_source: file nhóm
+      level1: true
+      title_vi: Chính sách 'Simple TCP/IP Services (simptcp)' đặt là 'Disabled or Not Installed'
+    '15602':
+      rule: CISW-095
+      cis: '5.30'
+      severity: medium
+      attack:
+      - T1210
+      severity_source: 'SNMP: lộ thông tin, community mặc định'
+      level1: false
+      title_vi: ''
+    '15603':
+      rule: CISW-096
+      cis: '5.31'
+      severity: medium
+      attack:
+      - T1210
+      severity_source: file nhóm
+      level1: true
+      title_vi: Chính sách 'Special Administration Console Helper (sacsvr)' đặt là 'Disabled or Not Installed'
+    '15604':
+      rule: CISW-097
+      cis: '5.32'
+      severity: medium
+      attack:
+      - T1210
+      severity_source: file nhóm
+      level1: true
+      title_vi: Chính sách 'SSDP Discovery (SSDPSRV)' đặt là 'Disabled'
+    '15605':
+      rule: CISW-098
+      cis: '5.33'
+      severity: medium
+      attack:
+      - T1210
+      severity_source: file nhóm
+      level1: true
+      title_vi: Chính sách 'UPnP Device Host (upnphost)' đặt là 'Disabled'
+    '15606':
+      rule: CISW-099
+      cis: '5.34'
+      severity: medium
+      attack:
+      - T1210
+      severity_source: file nhóm
+      level1: true
+      title_vi: Chính sách 'Web Management Service (WMSvc)' đặt là 'Disabled or Not Installed'
+    '15607':
+      rule: CISW-100
+      cis: '5.35'
+      severity: low
+      attack:
+      - T1210
+      severity_source: 'Dịch vụ tiện ích không cần thiết; giảm bề mặt tấn công'
+      level1: false
+      title_vi: ''
+    '15608':
+      rule: CISW-101
+      cis: '5.36'
+      severity: low
+      attack:
+      - T1210
+      severity_source: 'Dịch vụ tiện ích không cần thiết; giảm bề mặt tấn công'
+      level1: false
+      title_vi: ''
+    '15609':
+      rule: CISW-102
+      cis: '5.37'
+      severity: medium
+      attack:
+      - T1210
+      severity_source: file nhóm
+      level1: true
+      title_vi: Chính sách 'Windows Media Player Network Sharing Service (WMPNetworkSvc)' đặt là 'Disabled or Not Installed'
+    '15610':
+      rule: CISW-103
+      cis: '5.38'
+      severity: medium
+      attack:
+      - T1210
+      severity_source: file nhóm
+      level1: true
+      title_vi: Chính sách 'Windows Mobile Hotspot Service (icssvc)' đặt là 'Disabled'
+    '15611':
+      rule: CISW-104
+      cis: '5.39'
+      severity: low
+      attack:
+      - T1210
+      severity_source: 'Dịch vụ tiện ích không cần thiết; giảm bề mặt tấn công'
+      level1: false
+      title_vi: ''
+    '15612':
+      rule: CISW-105
+      cis: '5.40'
+      severity: low
+      attack:
+      - T1210
+      severity_source: 'Dịch vụ tiện ích không cần thiết; giảm bề mặt tấn công'
+      level1: false
+      title_vi: ''
+    '15899':
+      rule: CISW-106
+      cis: '5.41'
+      severity: medium
+      attack:
+      - T1210
+      severity_source: 'WinRM: kênh thực thi lệnh từ xa, di chuyển ngang'
+      level1: false
+      title_vi: ''
+    '15614':
+      rule: CISW-107
+      cis: '5.43'
+      severity: medium
+      attack:
+      - T1210
+      severity_source: file nhóm
+      level1: true
+      title_vi: Chính sách 'World Wide Web Publishing Service (W3SVC)' đặt là 'Disabled or Not Installed'
+    '15615':
+      rule: CISW-108
+      cis: '5.44'
+      severity: low
+      attack:
+      - T1210
+      severity_source: file nhóm
+      level1: true
+      title_vi: Chính sách 'Xbox Accessory Management Service (XboxGipSvc)' đặt là 'Disabled'
+    '15616':
+      rule: CISW-109
+      cis: '5.45'
+      severity: low
+      attack:
+      - T1210
+      severity_source: file nhóm
+      level1: true
+      title_vi: Chính sách 'Xbox Live Auth Manager (XblAuthManager)' đặt là 'Disabled'
+    '15617':
+      rule: CISW-110
+      cis: '5.46'
+      severity: low
+      attack:
+      - T1210
+      severity_source: file nhóm
+      level1: true
+      title_vi: Chính sách 'Xbox Live Game Save (XblGameSave)' đặt là 'Disabled'
+    '15618':
+      rule: CISW-111
+      cis: '5.47'
+      severity: low
+      attack:
+      - T1210
+      severity_source: file nhóm
+      level1: true
+      title_vi: Chính sách 'Xbox Live Networking Service (XboxNetApiSvc)' đặt là 'Disabled'
+    '15619':
+      rule: CISW-112
+      cis: 9.1.1
+      severity: high
+      attack:
+      - T1046
+      severity_source: file nhóm
+      level1: true
+      title_vi: 'Chính sách ''Windows Firewall: Domain: Firewall state'' đặt là ''On (recommended)'''
+    '15620':
+      rule: CISW-113
+      cis: 9.1.2
+      severity: medium
+      attack:
+      - T1046
+      severity_source: file nhóm
+      level1: true
+      title_vi: 'Chính sách ''Windows Firewall: Domain: Inbound connections'' đặt là ''Block (default)'''
+    '15622':
+      rule: CISW-114
+      cis: 9.1.3
+      severity: medium
+      attack:
+      - T1046
+      severity_source: file nhóm
+      level1: true
+      title_vi: 'Chính sách ''Windows Firewall: Domain: Settings: Display a notification'' đặt là ''No'''
+    '15623':
+      rule: CISW-115
+      cis: 9.1.4
+      severity: low
+      attack:
+      - T1046
+      severity_source: file nhóm
+      level1: true
+      title_vi: 'Chính sách ''Windows Firewall: Domain: Logging: Name'' đặt là ''%SystemRoot%\System32\logfiles\firewall\domainfw.log'''
+    '15624':
+      rule: CISW-116
+      cis: 9.1.5
+      severity: low
+      attack:
+      - T1046
+      severity_source: file nhóm
+      level1: true
+      title_vi: 'Chính sách ''Windows Firewall: Domain: Logging: Size limit (KB)'' đặt là ''16,384 KB or greater'''
+    '15625':
+      rule: CISW-117
+      cis: 9.1.6
+      severity: low
+      attack:
+      - T1046
+      severity_source: file nhóm
+      level1: true
+      title_vi: 'Chính sách ''Windows Firewall: Domain: Logging: Log dropped packets'' đặt là ''Yes'''
+    '15626':
+      rule: CISW-118
+      cis: 9.1.7
+      severity: low
+      attack:
+      - T1046
+      severity_source: file nhóm
+      level1: true
+      title_vi: 'Chính sách ''Windows Firewall: Domain: Logging: Log successful connections'' đặt là ''Yes'''
+    '15627':
+      rule: CISW-119
+      cis: 9.2.1
+      severity: high
+      attack:
+      - T1046
+      severity_source: file nhóm
+      level1: true
+      title_vi: 'Chính sách ''Windows Firewall: Private: Firewall state'' đặt là ''On (recommended)'''
+    '15628':
+      rule: CISW-120
+      cis: 9.2.2
+      severity: medium
+      attack:
+      - T1046
+      severity_source: file nhóm
+      level1: true
+      title_vi: 'Chính sách ''Windows Firewall: Private: Inbound connections'' đặt là ''Block (default)'''
+    '15630':
+      rule: CISW-121
+      cis: 9.2.3
+      severity: medium
+      attack:
+      - T1046
+      severity_source: file nhóm
+      level1: true
+      title_vi: 'Chính sách ''Windows Firewall: Private: Settings: Display a notification'' đặt là ''No'''
+    '15631':
+      rule: CISW-122
+      cis: 9.2.4
+      severity: low
+      attack:
+      - T1046
+      severity_source: file nhóm
+      level1: true
+      title_vi: 'Chính sách ''Windows Firewall: Private: Logging: Name'' đặt là ''%SystemRoot%\System32\logfiles\firewall\privatefw.log'''
+    '15632':
+      rule: CISW-123
+      cis: 9.2.5
+      severity: low
+      attack:
+      - T1046
+      severity_source: file nhóm
+      level1: true
+      title_vi: 'Chính sách ''Windows Firewall: Private: Logging: Size limit (KB)'' đặt là ''16,384 KB or greater'''
+    '15633':
+      rule: CISW-124
+      cis: 9.2.6
+      severity: low
+      attack:
+      - T1046
+      severity_source: file nhóm
+      level1: true
+      title_vi: 'Chính sách ''Windows Firewall: Private: Logging: Log dropped packets'' đặt là ''Yes'''
+    '15634':
+      rule: CISW-125
+      cis: 9.2.7
+      severity: low
+      attack:
+      - T1046
+      severity_source: file nhóm
+      level1: true
+      title_vi: 'Chính sách ''Windows Firewall: Private: Logging: Log successful connections'' đặt là ''Yes'''
+    '15635':
+      rule: CISW-126
+      cis: 9.3.1
+      severity: high
+      attack:
+      - T1046
+      severity_source: file nhóm
+      level1: true
+      title_vi: 'Chính sách ''Windows Firewall: Public: Firewall state'' đặt là ''On (recommended)'''
+    '15636':
+      rule: CISW-127
+      cis: 9.3.2
+      severity: medium
+      attack:
+      - T1046
+      severity_source: file nhóm
+      level1: true
+      title_vi: 'Chính sách ''Windows Firewall: Public: Inbound connections'' đặt là ''Block (default)'''
+    '15638':
+      rule: CISW-128
+      cis: 9.3.3
+      severity: medium
+      attack:
+      - T1046
+      severity_source: file nhóm
+      level1: true
+      title_vi: 'Chính sách ''Windows Firewall: Public: Settings: Display a notification'' đặt là ''No'''
+    '15639':
+      rule: CISW-129
+      cis: 9.3.4
+      severity: medium
+      attack:
+      - T1046
+      severity_source: file nhóm
+      level1: true
+      title_vi: 'Chính sách ''Windows Firewall: Public: Settings: Apply local firewall rules'' đặt là ''No'''
+    '15640':
+      rule: CISW-130
+      cis: 9.3.5
+      severity: medium
+      attack:
+      - T1046
+      severity_source: file nhóm
+      level1: true
+      title_vi: 'Chính sách ''Windows Firewall: Public: Settings: Apply local connection security rules'' đặt là ''No'''
+    '15641':
+      rule: CISW-131
+      cis: 9.3.6
+      severity: low
+      attack:
+      - T1046
+      severity_source: file nhóm
+      level1: true
+      title_vi: 'Chính sách ''Windows Firewall: Public: Logging: Name'' đặt là ''%SystemRoot%\System32\logfiles\firewall\publicfw.log'''
+    '15642':
+      rule: CISW-132
+      cis: 9.3.7
+      severity: low
+      attack:
+      - T1046
+      severity_source: file nhóm
+      level1: true
+      title_vi: 'Chính sách ''Windows Firewall: Public: Logging: Size limit (KB)'' đặt là ''16,384 KB or greater'''
+    '15643':
+      rule: CISW-133
+      cis: 9.3.8
+      severity: low
+      attack:
+      - T1046
+      severity_source: file nhóm
+      level1: true
+      title_vi: 'Chính sách ''Windows Firewall: Public: Logging: Log dropped packets'' đặt là ''Yes'''
+    '15644':
+      rule: CISW-134
+      cis: 9.3.9
+      severity: low
+      attack:
+      - T1046
+      severity_source: file nhóm
+      level1: true
+      title_vi: 'Chính sách ''Windows Firewall: Public: Logging: Log successful connections'' đặt là ''Yes'''
+    '15645':
+      rule: CISW-135
+      cis: 17.1.1
+      severity: medium
+      attack:
+      - T1685.001
+      severity_source: file nhóm
+      level1: true
+      title_vi: Chính sách 'Audit Credential Validation' đặt là 'Success and Failure'
+    '15646':
+      rule: CISW-136
+      cis: 17.2.1
+      severity: medium
+      attack:
+      - T1685.001
+      severity_source: file nhóm
+      level1: true
+      title_vi: Chính sách 'Audit Application Group Management' đặt là 'Success and Failure'
+    '15647':
+      rule: CISW-137
+      cis: 17.2.2
+      severity: medium
+      attack:
+      - T1685.001
+      severity_source: file nhóm
+      level1: true
+      title_vi: Chính sách 'Audit Security Group Management' đặt là 'gồm Success'
+    '15648':
+      rule: CISW-138
+      cis: 17.2.3
+      severity: medium
+      attack:
+      - T1685.001
+      severity_source: file nhóm
+      level1: true
+      title_vi: Chính sách 'Audit User Account Management' đặt là 'Success and Failure'
+    '15649':
+      rule: CISW-139
+      cis: 17.3.1
+      severity: medium
+      attack:
+      - T1685.001
+      severity_source: file nhóm
+      level1: true
+      title_vi: Chính sách 'Audit PNP Activity' đặt là 'gồm Success'
+    '15650':
+      rule: CISW-140
+      cis: 17.3.2
+      severity: medium
+      attack:
+      - T1685.001
+      severity_source: file nhóm
+      level1: true
+      title_vi: Chính sách 'Audit Process Creation' đặt là 'gồm Success'
+    '15651':
+      rule: CISW-141
+      cis: 17.5.1
+      severity: medium
+      attack:
+      - T1685.001
+      severity_source: file nhóm
+      level1: true
+      title_vi: Chính sách 'Audit Account Lockout' đặt là 'gồm Failure'
+    '15652':
+      rule: CISW-142
+      cis: 17.5.2
+      severity: medium
+      attack:
+      - T1685.001
+      severity_source: file nhóm
+      level1: true
+      title_vi: Chính sách 'Audit Group Membership' đặt là 'gồm Success'
+    '15653':
+      rule: CISW-143
+      cis: 17.5.3
+      severity: medium
+      attack:
+      - T1685.001
+      severity_source: file nhóm
+      level1: true
+      title_vi: Chính sách 'Audit Logoff' đặt là 'gồm Success'
+    '15654':
+      rule: CISW-144
+      cis: 17.5.4
+      severity: medium
+      attack:
+      - T1685.001
+      severity_source: file nhóm
+      level1: true
+      title_vi: Chính sách 'Audit Logon' đặt là 'Success and Failure'
+    '15655':
+      rule: CISW-145
+      cis: 17.5.5
+      severity: medium
+      attack:
+      - T1685.001
+      severity_source: file nhóm
+      level1: true
+      title_vi: Chính sách 'Audit Other Logon/Logoff Events' đặt là 'Success and Failure'
+    '15656':
+      rule: CISW-146
+      cis: 17.5.6
+      severity: medium
+      attack:
+      - T1685.001
+      severity_source: file nhóm
+      level1: true
+      title_vi: Chính sách 'Audit Special Logon' đặt là 'gồm Success'
+    '15657':
+      rule: CISW-147
+      cis: 17.6.1
+      severity: medium
+      attack:
+      - T1685.001
+      severity_source: file nhóm
+      level1: true
+      title_vi: Chính sách 'Audit Detailed File Share' đặt là 'gồm Failure'
+    '15658':
+      rule: CISW-148
+      cis: 17.6.2
+      severity: medium
+      attack:
+      - T1685.001
+      severity_source: file nhóm
+      level1: true
+      title_vi: Chính sách 'Audit File Share' đặt là 'Success and Failure'
+    '15659':
+      rule: CISW-149
+      cis: 17.6.3
+      severity: medium
+      attack:
+      - T1685.001
+      severity_source: file nhóm
+      level1: true
+      title_vi: Chính sách 'Audit Other Object Access Events' đặt là 'Success and Failure'
+    '15660':
+      rule: CISW-150
+      cis: 17.6.4
+      severity: medium
+      attack:
+      - T1685.001
+      severity_source: file nhóm
+      level1: true
+      title_vi: Chính sách 'Audit Removable Storage' đặt là 'Success and Failure'
+    '15661':
+      rule: CISW-151
+      cis: 17.7.1
+      severity: medium
+      attack:
+      - T1685.001
+      severity_source: file nhóm
+      level1: true
+      title_vi: Chính sách 'Audit Audit Policy Change' đặt là 'gồm Success'
+    '15662':
+      rule: CISW-152
+      cis: 17.7.2
+      severity: medium
+      attack:
+      - T1685.001
+      severity_source: file nhóm
+      level1: true
+      title_vi: Chính sách 'Audit Authentication Policy Change' đặt là 'gồm Success'
+    '15663':
+      rule: CISW-153
+      cis: 17.7.3
+      severity: medium
+      attack:
+      - T1685.001
+      severity_source: file nhóm
+      level1: true
+      title_vi: Chính sách 'Audit Authorization Policy Change' đặt là 'gồm Success'
+    '15664':
+      rule: CISW-154
+      cis: 17.7.4
+      severity: medium
+      attack:
+      - T1685.001
+      severity_source: file nhóm
+      level1: true
+      title_vi: Chính sách 'Audit MPSSVC Rule-Level Policy Change' đặt là 'Success and Failure'
+    '15665':
+      rule: CISW-155
+      cis: 17.7.5
+      severity: medium
+      attack:
+      - T1685.001
+      severity_source: file nhóm
+      level1: true
+      title_vi: Chính sách 'Audit Other Policy Change Events' đặt là 'gồm Failure'
+    '15666':
+      rule: CISW-156
+      cis: 17.8.1
+      severity: medium
+      attack:
+      - T1685.001
+      severity_source: file nhóm
+      level1: true
+      title_vi: Chính sách 'Audit Sensitive Privilege Use' đặt là 'Success and Failure'
+    '15667':
+      rule: CISW-157
+      cis: 17.9.1
+      severity: medium
+      attack:
+      - T1685.001
+      severity_source: file nhóm
+      level1: true
+      title_vi: Chính sách 'Audit IPsec Driver' đặt là 'Success and Failure'
+    '15668':
+      rule: CISW-158
+      cis: 17.9.2
+      severity: medium
+      attack:
+      - T1685.001
+      severity_source: file nhóm
+      level1: true
+      title_vi: Chính sách 'Audit Other System Events' đặt là 'Success and Failure'
+    '15669':
+      rule: CISW-159
+      cis: 17.9.3
+      severity: medium
+      attack:
+      - T1685.001
+      severity_source: file nhóm
+      level1: true
+      title_vi: Chính sách 'Audit Security State Change' đặt là 'gồm Success'
+    '15670':
+      rule: CISW-160
+      cis: 17.9.4
+      severity: medium
+      attack:
+      - T1685.001
+      severity_source: file nhóm
+      level1: true
+      title_vi: Chính sách 'Audit Security System Extension' đặt là 'gồm Success'
+    '15671':
+      rule: CISW-161
+      cis: 17.9.5
+      severity: medium
+      attack:
+      - T1685.001
+      severity_source: file nhóm
+      level1: true
+      title_vi: Chính sách 'Audit System Integrity' đặt là 'Success and Failure'
+    '15672':
+      rule: CISW-162
+      cis: 18.1.1.1
+      severity: low
+      attack:
+      - T1068
+      severity_source: file nhóm
+      level1: true
+      title_vi: Chính sách 'Prevent enabling lock screen camera' đặt là 'Enabled'
+    '15673':
+      rule: CISW-163
+      cis: 18.1.1.2
+      severity: low
+      attack:
+      - T1068
+      severity_source: file nhóm
+      level1: true
+      title_vi: Chính sách 'Prevent enabling lock screen slide show' đặt là 'Enabled'
+    '15674':
+      rule: CISW-164
+      cis: 18.1.2.2
+      severity: medium
+      attack:
+      - T1068
+      severity_source: file nhóm
+      level1: true
+      title_vi: Chính sách 'Allow users to enable online speech recognition services' đặt là 'Disabled'
+    '15675':
+      rule: CISW-165
+      cis: 18.1.3
+      severity: low
+      attack:
+      - T1068
+      severity_source: 'Quyền riêng tư/giao tiếp với dịch vụ Microsoft; rủi ro an ninh thấp'
+      level1: false
+      title_vi: ''
+    '15682':
+      rule: CISW-166
+      cis: 18.4.1
+      severity: high
+      attack:
+      - T1068
+      severity_source: file nhóm
+      level1: true
+      title_vi: Chính sách 'Apply UAC restrictions to local accounts on network logons' đặt là 'Enabled'
+    '15900':
+      rule: CISW-167
+      cis: 18.4.2
+      severity: high
+      attack:
+      - T1068
+      severity_source: file nhóm
+      level1: true
+      title_vi: 'Chính sách ''Configure SMB v1 client driver'' đặt là ''Enabled: Disable driver (recommended)'''
+    '15684':
+      rule: CISW-168
+      cis: 18.4.3
+      severity: high
+      attack:
+      - T1068
+      severity_source: file nhóm
+      level1: true
+      title_vi: Chính sách 'Configure SMB v1 server' đặt là 'Disabled'
+    '15901':
+      rule: CISW-169
+      cis: 18.4.4
+      severity: medium
+      attack:
+      - T1068
+      severity_source: file nhóm
+      level1: true
+      title_vi: Chính sách 'Enable Certificate Padding' đặt là 'Enabled'
+    '15685':
+      rule: CISW-170
+      cis: 18.4.5
+      severity: medium
+      attack:
+      - T1068
+      severity_source: file nhóm
+      level1: true
+      title_vi: Chính sách 'Enable Structured Exception Handling Overwrite Protection (SEHOP)' đặt là 'Enabled'
+    '15902':
+      rule: CISW-171
+      cis: 18.4.7
+      severity: medium
+      attack:
+      - T1068
+      severity_source: file nhóm
+      level1: true
+      title_vi: 'Chính sách ''NetBT NodeType configuration'' đặt là ''Enabled: P-node (recommended)'''
+    '15688':
+      rule: CISW-172
+      cis: 18.4.8
+      severity: high
+      attack:
+      - T1068
+      severity_source: file nhóm
+      level1: true
+      title_vi: Chính sách 'WDigest Authentication' đặt là 'Disabled'
+    '15903':
+      rule: CISW-173
+      cis: 18.5.1
+      severity: high
+      attack:
+      - T1557
+      severity_source: file nhóm
+      level1: true
+      title_vi: 'Chính sách ''MSS: (AutoAdminLogon) Enable Automatic Logon'' đặt là ''Disabled'''
+    '15692':
+      rule: CISW-174
+      cis: 18.5.4
+      severity: low
+      attack:
+      - T1557
+      severity_source: 'Thiết lập hardening bổ sung (Level 2/BitLocker/NG), tác động gián tiếp'
+      level1: false
+      title_vi: ''
+    '15693':
+      rule: CISW-175
+      cis: 18.5.5
+      severity: medium
+      attack:
+      - T1557
+      severity_source: file nhóm
+      level1: true
+      title_vi: 'Chính sách ''MSS: (EnableICMPRedirect) Allow ICMP redirects to override OSPF generated routes'' đặt là ''Disabled'''
+    '15904':
+      rule: CISW-176
+      cis: 18.5.6
+      severity: low
+      attack:
+      - T1557
+      severity_source: 'Thiết lập hardening bổ sung (Level 2/BitLocker/NG), tác động gián tiếp'
+      level1: false
+      title_vi: ''
+    '15695':
+      rule: CISW-177
+      cis: 18.5.7
+      severity: medium
+      attack:
+      - T1557
+      severity_source: file nhóm
+      level1: true
+      title_vi: 'Chính sách ''MSS: (NoNameReleaseOnDemand) Allow the computer to ignore NetBIOS name release requests except from WINS servers'' đặt là ''Enabled'''
+    '15905':
+      rule: CISW-178
+      cis: 18.5.8
+      severity: low
+      attack:
+      - T1557
+      severity_source: 'Thiết lập hardening bổ sung (Level 2/BitLocker/NG), tác động gián tiếp'
+      level1: false
+      title_vi: ''
+    '15906':
+      rule: CISW-179
+      cis: 18.5.9
+      severity: medium
+      attack:
+      - T1557
+      severity_source: file nhóm
+      level1: true
+      title_vi: 'Chính sách ''MSS: (SafeDllSearchMode) Enable Safe DLL search mode'' đặt là ''Enabled'''
+    '15699':
+      rule: CISW-180
+      cis: 18.5.11
+      severity: low
+      attack:
+      - T1557
+      severity_source: 'Thiết lập hardening bổ sung (Level 2/BitLocker/NG), tác động gián tiếp'
+      level1: false
+      title_vi: ''
+    '15700':
+      rule: CISW-181
+      cis: 18.5.12
+      severity: low
+      attack:
+      - T1557
+      severity_source: 'Thiết lập hardening bổ sung (Level 2/BitLocker/NG), tác động gián tiếp'
+      level1: false
+      title_vi: ''
+    '15907':
+      rule: CISW-182
+      cis: 18.6.4.2
+      severity: medium
+      attack:
+      - T1557
+      severity_source: file nhóm
+      level1: true
+      title_vi: 'Chính sách ''Configure NetBIOS settings'' đặt là ''Enabled: Disable NetBIOS name resolution on public networks'''
+    '15703':
+      rule: CISW-183
+      cis: 18.6.4.4
+      severity: medium
+      attack:
+      - T1557
+      severity_source: file nhóm
+      level1: true
+      title_vi: Chính sách 'Turn off multicast name resolution' đặt là 'Enabled'
+    '15704':
+      rule: CISW-184
+      cis: 18.6.5.1
+      severity: low
+      attack:
+      - T1557
+      severity_source: 'Thiết lập hardening bổ sung (Level 2/BitLocker/NG), tác động gián tiếp'
+      level1: false
+      title_vi: ''
+    '15705':
+      rule: CISW-185
+      cis: 18.6.8.1
+      severity: medium
+      attack:
+      - T1557
+      severity_source: file nhóm
+      level1: true
+      title_vi: Chính sách 'Enable insecure guest logons' đặt là 'Disabled'
+    '15706':
+      rule: CISW-186
+      cis: 18.6.9.1
+      severity: low
+      attack:
+      - T1557
+      severity_source: 'Thiết lập hardening bổ sung (Level 2/BitLocker/NG), tác động gián tiếp'
+      level1: false
+      title_vi: ''
+    '15707':
+      rule: CISW-187
+      cis: 18.6.9.2
+      severity: low
+      attack:
+      - T1557
+      severity_source: 'Thiết lập hardening bổ sung (Level 2/BitLocker/NG), tác động gián tiếp'
+      level1: false
+      title_vi: ''
+    '15708':
+      rule: CISW-188
+      cis: 18.6.10.2
+      severity: low
+      attack:
+      - T1557
+      severity_source: 'Thiết lập hardening bổ sung (Level 2/BitLocker/NG), tác động gián tiếp'
+      level1: false
+      title_vi: ''
+    '15709':
+      rule: CISW-189
+      cis: 18.6.11.2
+      severity: medium
+      attack:
+      - T1557
+      severity_source: file nhóm
+      level1: true
+      title_vi: Chính sách 'Prohibit installation and configuration of Network Bridge on your DNS domain network' đặt là 'Enabled'
+    '15710':
+      rule: CISW-190
+      cis: 18.6.11.3
+      severity: medium
+      attack:
+      - T1557
+      severity_source: file nhóm
+      level1: true
+      title_vi: Chính sách 'Prohibit use of Internet Connection Sharing on your DNS domain network' đặt là 'Enabled'
+    '15711':
+      rule: CISW-191
+      cis: 18.6.11.4
+      severity: medium
+      attack:
+      - T1557
+      severity_source: file nhóm
+      level1: true
+      title_vi: Chính sách 'Require domain users to elevate when setting a network's location' đặt là 'Enabled'
+    '15713':
+      rule: CISW-192
+      cis: 18.6.19.2.1
+      severity: low
+      attack:
+      - T1557
+      severity_source: 'Thiết lập hardening bổ sung (Level 2/BitLocker/NG), tác động gián tiếp'
+      level1: false
+      title_vi: ''
+    '15714':
+      rule: CISW-193
+      cis: 18.6.20.1
+      severity: low
+      attack:
+      - T1557
+      severity_source: 'Thiết lập hardening bổ sung (Level 2/BitLocker/NG), tác động gián tiếp'
+      level1: false
+      title_vi: ''
+    '15715':
+      rule: CISW-194
+      cis: 18.6.20.2
+      severity: low
+      attack:
+      - T1557
+      severity_source: 'Thiết lập hardening bổ sung (Level 2/BitLocker/NG), tác động gián tiếp'
+      level1: false
+      title_vi: ''
+    '15717':
+      rule: CISW-195
+      cis: 18.6.21.2
+      severity: medium
+      attack:
+      - T1557
+      severity_source: file nhóm
+      level1: true
+      title_vi: Chính sách 'Prohibit connection to non-domain networks when connected to domain authenticated network' đặt là 'Enabled'
+    '15719':
+      rule: CISW-196
+      cis: 18.7.1
+      severity: medium
+      attack:
+      - T1210
+      severity_source: file nhóm
+      level1: true
+      title_vi: Chính sách 'Allow Print Spooler to accept client connections' đặt là 'Disabled'
+    '15908':
+      rule: CISW-197
+      cis: 18.7.2
+      severity: medium
+      attack:
+      - T1210
+      severity_source: file nhóm
+      level1: true
+      title_vi: 'Chính sách ''Configure Redirection Guard'' đặt là ''Enabled: Redirection Guard Enabled'''
+    '15909':
+      rule: CISW-198
+      cis: 18.7.3
+      severity: medium
+      attack:
+      - T1210
+      severity_source: file nhóm
+      level1: true
+      title_vi: 'Chính sách ''Configure RPC connection settings: Protocol to use for outgoing RPC connections'' đặt là ''Enabled: RPC over TCP'''
+    '15910':
+      rule: CISW-199
+      cis: 18.7.4
+      severity: medium
+      attack:
+      - T1210
+      severity_source: file nhóm
+      level1: true
+      title_vi: 'Chính sách ''Configure RPC connection settings: Use authentication for outgoing RPC connections'' đặt là ''Enabled: Default'''
+    '15911':
+      rule: CISW-200
+      cis: 18.7.5
+      severity: medium
+      attack:
+      - T1210
+      severity_source: file nhóm
+      level1: true
+      title_vi: 'Chính sách ''Configure RPC listener settings: Protocols to allow for incoming RPC connections'' đặt là ''Enabled: RPC over TCP'''
+    '15912':
+      rule: CISW-201
+      cis: 18.7.7
+      severity: medium
+      attack:
+      - T1210
+      severity_source: file nhóm
+      level1: true
+      title_vi: 'Chính sách ''Configure RPC over TCP port'' đặt là ''Enabled: 0'''
+    '15913':
+      rule: CISW-202
+      cis: 18.7.8
+      severity: medium
+      attack:
+      - T1068
+      severity_source: file nhóm
+      level1: true
+      title_vi: Chính sách 'Configure RPC packet level privacy setting for incoming connections' đặt là 'Enabled'
+    '15686':
+      rule: CISW-203
+      cis: 18.7.9
+      severity: medium
+      attack:
+      - T1210
+      severity_source: file nhóm
+      level1: true
+      title_vi: Chính sách 'Limits print driver installation to Administrators' đặt là 'Enabled'
+    '15914':
+      rule: CISW-204
+      cis: 18.7.10
+      severity: medium
+      attack:
+      - T1210
+      severity_source: file nhóm
+      level1: true
+      title_vi: 'Chính sách ''Manage processing of Queue-specific files'' đặt là ''Enabled: Limit Queue-specific files to Color profiles'''
+    '15720':
+      rule: CISW-205
+      cis: 18.7.11
+      severity: high
+      attack:
+      - T1210
+      severity_source: file nhóm
+      level1: true
+      title_vi: 'Chính sách ''Point and Print Restrictions: When installing drivers for a new connection'' đặt là ''Enabled: Show warning and elevation prompt'''
+    '15721':
+      rule: CISW-206
+      cis: 18.7.12
+      severity: high
+      attack:
+      - T1210
+      severity_source: file nhóm
+      level1: true
+      title_vi: 'Chính sách ''Point and Print Restrictions: When updating drivers for an existing connection'' đặt là ''Enabled: Show warning and elevation prompt'''
+    '15722':
+      rule: CISW-207
+      cis: 18.8.1.1
+      severity: low
+      attack:
+      - T1068
+      severity_source: 'Quyền riêng tư/giao tiếp với dịch vụ Microsoft; rủi ro an ninh thấp'
+      level1: false
+      title_vi: ''
+    '15723':
+      rule: CISW-208
+      cis: 18.9.3.1
+      severity: medium
+      attack:
+      - T1685.001
+      severity_source: file nhóm
+      level1: true
+      title_vi: Chính sách 'Include command line in process creation events' đặt là 'Enabled'
+    '15724':
+      rule: CISW-209
+      cis: 18.9.4.1
+      severity: high
+      attack:
+      - T1068
+      severity_source: file nhóm
+      level1: true
+      title_vi: 'Chính sách ''Encryption Oracle Remediation'' đặt là ''Enabled: Force Updated Clients'''
+    '15915':
+      rule: CISW-210
+      cis: 18.9.4.2
+      severity: medium
+      attack:
+      - T1021.002
+      - T1557
+      severity_source: file nhóm
+      level1: true
+      title_vi: Chính sách 'Remote host allows delegation of non- exportable credentials' đặt là 'Enabled'
+    '15726':
+      rule: CISW-211
+      cis: 18.9.5.1
+      severity: medium
+      attack:
+      - T1068
+      severity_source: 'VBS là nền tảng của Credential Guard/HVCI'
+      level1: false
+      title_vi: ''
+    '15916':
+      rule: CISW-212
+      cis: 18.9.5.2
+      severity: medium
+      attack:
+      - T1068
+      severity_source: 'VBS là nền tảng của Credential Guard/HVCI'
+      level1: false
+      title_vi: ''
+    '15728':
+      rule: CISW-213
+      cis: 18.9.5.3
+      severity: medium
+      attack:
+      - T1068
+      severity_source: 'Bảo vệ tính toàn vẹn mã nhân (HVCI)'
+      level1: false
+      title_vi: ''
+    '15729':
+      rule: CISW-214
+      cis: 18.9.5.4
+      severity: medium
+      attack:
+      - T1068
+      severity_source: 'Yêu cầu của VBS'
+      level1: false
+      title_vi: ''
+    '15730':
+      rule: CISW-215
+      cis: 18.9.5.5
+      severity: high
+      attack:
+      - T1068
+      severity_source: 'Credential Guard chống trích xuất thông tin xác thực (mimikatz)'
+      level1: false
+      title_vi: ''
+    '15917':
+      rule: CISW-216
+      cis: 18.9.7.1.1
+      severity: low
+      attack:
+      - T1068
+      severity_source: 'Thiết lập hardening bổ sung (Level 2/BitLocker/NG), tác động gián tiếp'
+      level1: false
+      title_vi: ''
+    '15918':
+      rule: CISW-217
+      cis: 18.9.7.1.4
+      severity: low
+      attack:
+      - T1068
+      severity_source: 'Thiết lập hardening bổ sung (Level 2/BitLocker/NG), tác động gián tiếp'
+      level1: false
+      title_vi: ''
+    '15732':
+      rule: CISW-218
+      cis: 18.9.7.2
+      severity: medium
+      attack:
+      - T1068
+      severity_source: file nhóm
+      level1: true
+      title_vi: Chính sách 'Prevent device metadata retrieval from the Internet' đặt là 'Enabled'
+    '15733':
+      rule: CISW-219
+      cis: 18.9.13.1
+      severity: medium
+      attack:
+      - T1068
+      severity_source: file nhóm
+      level1: true
+      title_vi: 'Chính sách ''Boot-Start Driver Initialization Policy'' đặt là ''Enabled: Good, unknown and bad but critical'''
+    '15734':
+      rule: CISW-220
+      cis: 18.9.19.2
+      severity: medium
+      attack:
+      - T1068
+      severity_source: file nhóm
+      level1: true
+      title_vi: 'Chính sách ''Configure registry policy processing: Do not apply during periodic background processing'' đặt là ''Enabled: FALSE'''
+    '15735':
+      rule: CISW-221
+      cis: 18.9.19.3
+      severity: medium
+      attack:
+      - T1068
+      severity_source: file nhóm
+      level1: true
+      title_vi: 'Chính sách ''Configure registry policy processing: Process even if the Group Policy objects have not changed'' đặt là ''Enabled: TRUE'''
+    '15919':
+      rule: CISW-222
+      cis: 18.9.19.4
+      severity: medium
+      attack:
+      - T1068
+      severity_source: file nhóm
+      level1: true
+      title_vi: 'Chính sách ''Configure security policy processing: Do not apply during periodic background processing'' đặt là ''Enabled: FALSE'''
+    '15920':
+      rule: CISW-223
+      cis: 18.9.19.5
+      severity: medium
+      attack:
+      - T1068
+      severity_source: file nhóm
+      level1: true
+      title_vi: 'Chính sách ''Configure security policy processing: Process even if the Group Policy objects have not changed'' đặt là ''Enabled: TRUE'''
+    '15736':
+      rule: CISW-224
+      cis: 18.9.19.6
+      severity: medium
+      attack:
+      - T1068
+      severity_source: file nhóm
+      level1: true
+      title_vi: Chính sách 'Continue experiences on this device' đặt là 'Disabled'
+    '15737':
+      rule: CISW-225
+      cis: 18.9.19.7
+      severity: medium
+      attack:
+      - T1068
+      severity_source: file nhóm
+      level1: true
+      title_vi: Chính sách 'Turn off background refresh of Group Policy' đặt là 'Disabled'
+    '15738':
+      rule: CISW-226
+      cis: 18.9.20.1.1
+      severity: low
+      attack:
+      - T1068
+      severity_source: 'Quyền riêng tư/giao tiếp với dịch vụ Microsoft; rủi ro an ninh thấp'
+      level1: false
+      title_vi: ''
+    '15739':
+      rule: CISW-227
+      cis: 18.9.20.1.2
+      severity: medium
+      attack:
+      - T1210
+      severity_source: file nhóm
+      level1: true
+      title_vi: Chính sách 'Turn off downloading of print drivers over HTTP' đặt là 'Enabled'
+    '15740':
+      rule: CISW-228
+      cis: 18.9.20.1.3
+      severity: low
+      attack:
+      - T1068
+      severity_source: 'Quyền riêng tư/giao tiếp với dịch vụ Microsoft; rủi ro an ninh thấp'
+      level1: false
+      title_vi: ''
+    '15741':
+      rule: CISW-229
+      cis: 18.9.20.1.4
+      severity: low
+      attack:
+      - T1068
+      severity_source: 'Quyền riêng tư/giao tiếp với dịch vụ Microsoft; rủi ro an ninh thấp'
+      level1: false
+      title_vi: ''
+    '15742':
+      rule: CISW-230
+      cis: 18.9.20.1.5
+      severity: low
+      attack:
+      - T1068
+      severity_source: 'Quyền riêng tư/giao tiếp với dịch vụ Microsoft; rủi ro an ninh thấp'
+      level1: false
+      title_vi: ''
+    '15743':
+      rule: CISW-231
+      cis: 18.9.20.1.6
+      severity: medium
+      attack:
+      - T1068
+      severity_source: file nhóm
+      level1: true
+      title_vi: Chính sách 'Turn off Internet download for Web publishing and online ordering wizards' đặt là 'Enabled'
+    '15744':
+      rule: CISW-232
+      cis: 18.9.20.1.7
+      severity: low
+      attack:
+      - T1068
+      severity_source: 'Quyền riêng tư/giao tiếp với dịch vụ Microsoft; rủi ro an ninh thấp'
+      level1: false
+      title_vi: ''
+    '15745':
+      rule: CISW-233
+      cis: 18.9.20.1.8
+      severity: low
+      attack:
+      - T1068
+      severity_source: 'Quyền riêng tư/giao tiếp với dịch vụ Microsoft; rủi ro an ninh thấp'
+      level1: false
+      title_vi: ''
+    '15746':
+      rule: CISW-234
+      cis: 18.9.20.1.9
+      severity: low
+      attack:
+      - T1068
+      severity_source: 'Quyền riêng tư/giao tiếp với dịch vụ Microsoft; rủi ro an ninh thấp'
+      level1: false
+      title_vi: ''
+    '15921':
+      rule: CISW-235
+      cis: 18.9.20.1.10
+      severity: low
+      attack:
+      - T1068
+      severity_source: 'Quyền riêng tư/giao tiếp với dịch vụ Microsoft; rủi ro an ninh thấp'
+      level1: false
+      title_vi: ''
+    '15922':
+      rule: CISW-236
+      cis: 18.9.20.1.11
+      severity: low
+      attack:
+      - T1068
+      severity_source: 'Quyền riêng tư/giao tiếp với dịch vụ Microsoft; rủi ro an ninh thấp'
+      level1: false
+      title_vi: ''
+    '15749':
+      rule: CISW-237
+      cis: 18.9.20.1.12
+      severity: low
+      attack:
+      - T1068
+      severity_source: 'Quyền riêng tư/giao tiếp với dịch vụ Microsoft; rủi ro an ninh thấp'
+      level1: false
+      title_vi: ''
+    '15750':
+      rule: CISW-238
+      cis: 18.9.20.1.13
+      severity: low
+      attack:
+      - T1068
+      severity_source: 'Quyền riêng tư/giao tiếp với dịch vụ Microsoft; rủi ro an ninh thấp'
+      level1: false
+      title_vi: ''
+    '15751':
+      rule: CISW-239
+      cis: 18.9.20.1.14
+      severity: low
+      attack:
+      - T1068
+      severity_source: 'Quyền riêng tư/giao tiếp với dịch vụ Microsoft; rủi ro an ninh thấp'
+      level1: false
+      title_vi: ''
+    '15752':
+      rule: CISW-240
+      cis: 18.9.23.1
+      severity: low
+      attack:
+      - T1068
+      severity_source: 'Thiết lập hardening bổ sung (Level 2/BitLocker/NG), tác động gián tiếp'
+      level1: false
+      title_vi: ''
+    '15753':
+      rule: CISW-241
+      cis: 18.9.24.1
+      severity: low
+      attack:
+      - T1068
+      severity_source: 'Thiết lập hardening bổ sung (Level 2/BitLocker/NG), tác động gián tiếp'
+      level1: false
+      title_vi: ''
+    '15923':
+      rule: CISW-242
+      cis: 18.9.25.1
+      severity: medium
+      attack:
+      - T1078.003
+      severity_source: file nhóm
+      level1: true
+      title_vi: 'Chính sách ''Configure password backup directory'' đặt là ''Enabled: Active Directory or Enabled: Azure Active Directory'''
+    '15677':
+      rule: CISW-243
+      cis: 18.9.25.2
+      severity: medium
+      attack:
+      - T1078.003
+      severity_source: file nhóm
+      level1: true
+      title_vi: Chính sách 'Do not allow password expiration time longer than required by policy' đặt là 'Enabled'
+    '15924':
+      rule: CISW-244
+      cis: 18.9.25.3
+      severity: medium
+      attack:
+      - T1078.003
+      severity_source: file nhóm
+      level1: true
+      title_vi: Chính sách 'Enable password encryption' đặt là 'Enabled'
+    '15679':
+      rule: CISW-245
+      cis: 18.9.25.4
+      severity: medium
+      attack:
+      - T1078.003
+      severity_source: file nhóm
+      level1: true
+      title_vi: 'Chính sách ''Password Settings: Password Complexity'' đặt là ''Enabled: Large letters + small letters + numbers + special characters'''
+    '15680':
+      rule: CISW-246
+      cis: 18.9.25.5
+      severity: medium
+      attack:
+      - T1078.003
+      severity_source: file nhóm
+      level1: true
+      title_vi: 'Chính sách ''Password Settings: Password Length'' đặt là ''Enabled: 15 or more'''
+    '15681':
+      rule: CISW-247
+      cis: 18.9.25.6
+      severity: medium
+      attack:
+      - T1078.003
+      severity_source: file nhóm
+      level1: true
+      title_vi: 'Chính sách ''Password Settings: Password Age (Days)'' đặt là ''Enabled: 30 or fewer'''
+    '15925':
+      rule: CISW-248
+      cis: 18.9.25.7
+      severity: medium
+      attack:
+      - T1078.003
+      severity_source: file nhóm
+      level1: true
+      title_vi: 'Chính sách ''Post-authentication actions: Grace period (hours)'' đặt là ''Enabled: 8 or fewer hours, but not 0'''
+    '15926':
+      rule: CISW-249
+      cis: 18.9.25.8
+      severity: medium
+      attack:
+      - T1078.003
+      severity_source: file nhóm
+      level1: true
+      title_vi: 'Chính sách ''Post-authentication actions: Actions'' đặt là ''Enabled: Reset the password and logoff the managed account or higher'''
+    '15927':
+      rule: CISW-250
+      cis: 18.9.26.1
+      severity: medium
+      attack:
+      - T1068
+      severity_source: file nhóm
+      level1: true
+      title_vi: Chính sách 'Allow Custom SSPs and APs to be loaded into LSASS' đặt là 'Disabled'
+    '15928':
+      rule: CISW-251
+      cis: 18.9.26.2
+      severity: high
+      attack:
+      - T1068
+      severity_source: 'LSASS chạy dạng protected process chống dump thông tin xác thực'
+      level1: false
+      title_vi: ''
+    '15754':
+      rule: CISW-252
+      cis: 18.9.27.1
+      severity: low
+      attack:
+      - T1068
+      severity_source: 'Thiết lập hardening bổ sung (Level 2/BitLocker/NG), tác động gián tiếp'
+      level1: false
+      title_vi: ''
+    '15755':
+      rule: CISW-253
+      cis: 18.9.28.1
+      severity: medium
+      attack:
+      - T1068
+      severity_source: file nhóm
+      level1: true
+      title_vi: Chính sách 'Block user from showing account details on sign-in' đặt là 'Enabled'
+    '15756':
+      rule: CISW-254
+      cis: 18.9.28.2
+      severity: medium
+      attack:
+      - T1068
+      severity_source: file nhóm
+      level1: true
+      title_vi: Chính sách 'Do not display network selection UI' đặt là 'Enabled'
+    '15757':
+      rule: CISW-255
+      cis: 18.9.28.3
+      severity: medium
+      attack:
+      - T1068
+      severity_source: file nhóm
+      level1: true
+      title_vi: Chính sách 'Do not enumerate connected users on domain-joined computers' đặt là 'Enabled'
+    '15758':
+      rule: CISW-256
+      cis: 18.9.28.4
+      severity: medium
+      attack:
+      - T1068
+      severity_source: file nhóm
+      level1: true
+      title_vi: Chính sách 'Enumerate local users on domain-joined computers' đặt là 'Disabled'
+    '15759':
+      rule: CISW-257
+      cis: 18.9.28.5
+      severity: low
+      attack:
+      - T1068
+      severity_source: file nhóm
+      level1: true
+      title_vi: Chính sách 'Turn off app notifications on the lock screen' đặt là 'Enabled'
+    '15760':
+      rule: CISW-258
+      cis: 18.9.28.6
+      severity: medium
+      attack:
+      - T1068
+      severity_source: file nhóm
+      level1: true
+      title_vi: Chính sách 'Turn off picture password sign-in' đặt là 'Enabled'
+    '15761':
+      rule: CISW-259
+      cis: 18.9.28.7
+      severity: medium
+      attack:
+      - T1068
+      severity_source: file nhóm
+      level1: true
+      title_vi: Chính sách 'Turn on convenience PIN sign-in' đặt là 'Disabled'
+    '15762':
+      rule: CISW-260
+      cis: 18.9.31.1
+      severity: low
+      attack:
+      - T1068
+      severity_source: 'Quyền riêng tư/giao tiếp với dịch vụ Microsoft; rủi ro an ninh thấp'
+      level1: false
+      title_vi: ''
+    '15763':
+      rule: CISW-261
+      cis: 18.9.31.2
+      severity: low
+      attack:
+      - T1068
+      severity_source: 'Quyền riêng tư/giao tiếp với dịch vụ Microsoft; rủi ro an ninh thấp'
+      level1: false
+      title_vi: ''
+    '15764':
+      rule: CISW-262
+      cis: 18.9.33.6.1
+      severity: medium
+      attack:
+      - T1068
+      severity_source: file nhóm
+      level1: true
+      title_vi: Chính sách 'Allow network connectivity during connected-standby (on battery)' đặt là 'Disabled'
+    '15765':
+      rule: CISW-263
+      cis: 18.9.33.6.2
+      severity: medium
+      attack:
+      - T1068
+      severity_source: file nhóm
+      level1: true
+      title_vi: Chính sách 'Allow network connectivity during connected-standby (plugged in)' đặt là 'Disabled'
+    '15929':
+      rule: CISW-264
+      cis: 18.9.33.6.3
+      severity: low
+      attack:
+      - T1068
+      severity_source: 'Thiết lập hardening bổ sung (Level 2/BitLocker/NG), tác động gián tiếp'
+      level1: false
+      title_vi: ''
+    '15930':
+      rule: CISW-265
+      cis: 18.9.33.6.4
+      severity: low
+      attack:
+      - T1068
+      severity_source: 'Thiết lập hardening bổ sung (Level 2/BitLocker/NG), tác động gián tiếp'
+      level1: false
+      title_vi: ''
+    '15766':
+      rule: CISW-266
+      cis: 18.9.33.6.5
+      severity: medium
+      attack:
+      - T1068
+      severity_source: file nhóm
+      level1: true
+      title_vi: Chính sách 'Require a password when a computer wakes (on battery)' đặt là 'Enabled'
+    '15767':
+      rule: CISW-267
+      cis: 18.9.33.6.6
+      severity: medium
+      attack:
+      - T1068
+      severity_source: file nhóm
+      level1: true
+      title_vi: Chính sách 'Require a password when a computer wakes (plugged in)' đặt là 'Enabled'
+    '15768':
+      rule: CISW-268
+      cis: 18.9.35.1
+      severity: medium
+      attack:
+      - T1021.002
+      - T1557
+      severity_source: file nhóm
+      level1: true
+      title_vi: Chính sách 'Configure Offer Remote Assistance' đặt là 'Disabled'
+    '15769':
+      rule: CISW-269
+      cis: 18.9.35.2
+      severity: medium
+      attack:
+      - T1021.002
+      - T1557
+      severity_source: file nhóm
+      level1: true
+      title_vi: Chính sách 'Configure Solicited Remote Assistance' đặt là 'Disabled'
+    '15770':
+      rule: CISW-270
+      cis: 18.9.36.1
+      severity: medium
+      attack:
+      - T1021.002
+      - T1557
+      severity_source: file nhóm
+      level1: true
+      title_vi: Chính sách 'Enable RPC Endpoint Mapper Client Authentication' đặt là 'Enabled'
+    '15771':
+      rule: CISW-271
+      cis: 18.9.36.2
+      severity: medium
+      attack:
+      - T1021.002
+      - T1557
+      severity_source: file nhóm
+      level1: true
+      title_vi: 'Chính sách ''Restrict Unauthenticated RPC clients'' đặt là ''Enabled: Authenticated'''
+    '15772':
+      rule: CISW-272
+      cis: 18.9.47.5.1
+      severity: low
+      attack:
+      - T1068
+      severity_source: 'Quyền riêng tư/giao tiếp với dịch vụ Microsoft; rủi ro an ninh thấp'
+      level1: false
+      title_vi: ''
+    '15773':
+      rule: CISW-273
+      cis: 18.9.47.11.1
+      severity: low
+      attack:
+      - T1068
+      severity_source: 'Quyền riêng tư/giao tiếp với dịch vụ Microsoft; rủi ro an ninh thấp'
+      level1: false
+      title_vi: ''
+    '15774':
+      rule: CISW-274
+      cis: 18.9.49.1
+      severity: low
+      attack:
+      - T1068
+      severity_source: 'Quyền riêng tư/giao tiếp với dịch vụ Microsoft; rủi ro an ninh thấp'
+      level1: false
+      title_vi: ''
+    '15775':
+      rule: CISW-275
+      cis: 18.9.51.1.1
+      severity: medium
+      attack:
+      - T1068
+      severity_source: file nhóm
+      level1: true
+      title_vi: Chính sách 'Enable Windows NTP Client' đặt là 'Enabled'
+    '15776':
+      rule: CISW-276
+      cis: 18.9.51.1.2
+      severity: medium
+      attack:
+      - T1068
+      severity_source: file nhóm
+      level1: true
+      title_vi: Chính sách 'Enable Windows NTP Server' đặt là 'Disabled'
+    '15777':
+      rule: CISW-277
+      cis: 18.10.4.1
+      severity: low
+      attack:
+      - T1068
+      severity_source: 'Thiết lập hardening bổ sung (Level 2/BitLocker/NG), tác động gián tiếp'
+      level1: false
+      title_vi: ''
+    '15778':
+      rule: CISW-278
+      cis: 18.10.4.3
+      severity: medium
+      attack:
+      - T1068
+      severity_source: file nhóm
+      level1: true
+      title_vi: Chính sách 'Prevent non-admin users from installing packaged Windows apps' đặt là 'Enabled'
+    '15779':
+      rule: CISW-279
+      cis: 18.10.5.1
+      severity: medium
+      attack:
+      - T1068
+      severity_source: file nhóm
+      level1: true
+      title_vi: 'Chính sách ''Let Windows apps activate with voice while the system is locked'' đặt là ''Enabled: Force Deny'''
+    '15780':
+      rule: CISW-280
+      cis: 18.10.6.1
+      severity: medium
+      attack:
+      - T1068
+      severity_source: file nhóm
+      level1: true
+      title_vi: Chính sách 'Allow Microsoft accounts to be optional' đặt là 'Enabled'
+    '15781':
+      rule: CISW-281
+      cis: 18.10.6.2
+      severity: low
+      attack:
+      - T1068
+      severity_source: 'Thiết lập hardening bổ sung (Level 2/BitLocker/NG), tác động gián tiếp'
+      level1: false
+      title_vi: ''
+    '15782':
+      rule: CISW-282
+      cis: 18.10.8.1
+      severity: medium
+      attack:
+      - T1068
+      severity_source: file nhóm
+      level1: true
+      title_vi: Chính sách 'Disallow Autoplay for non-volume devices' đặt là 'Enabled'
+    '15783':
+      rule: CISW-283
+      cis: 18.10.8.2
+      severity: medium
+      attack:
+      - T1068
+      severity_source: file nhóm
+      level1: true
+      title_vi: 'Chính sách ''Set the default behavior for AutoRun'' đặt là ''Enabled: Do not execute any autorun commands'''
+    '15784':
+      rule: CISW-284
+      cis: 18.10.8.3
+      severity: medium
+      attack:
+      - T1068
+      severity_source: file nhóm
+      level1: true
+      title_vi: 'Chính sách ''Turn off Autoplay'' đặt là ''Enabled: All drives'''
+    '15785':
+      rule: CISW-285
+      cis: 18.10.9.1.1
+      severity: medium
+      attack:
+      - T1068
+      severity_source: file nhóm
+      level1: true
+      title_vi: Chính sách 'Configure enhanced anti-spoofing' đặt là 'Enabled'
+    '15931':
+      rule: CISW-286
+      cis: 18.10.10.1.1
+      severity: low
+      attack:
+      - T1068
+      severity_source: 'Tuỳ chọn chi tiết của BitLocker (khôi phục, smart card…): chủ yếu chống mất máy vật lý'
+      level1: false
+      title_vi: ''
+    '15932':
+      rule: CISW-287
+      cis: 18.10.10.1.2
+      severity: low
+      attack:
+      - T1068
+      severity_source: 'Tuỳ chọn chi tiết của BitLocker (khôi phục, smart card…): chủ yếu chống mất máy vật lý'
+      level1: false
+      title_vi: ''
+    '15933':
+      rule: CISW-288
+      cis: 18.10.10.1.3
+      severity: low
+      attack:
+      - T1068
+      severity_source: 'Tuỳ chọn chi tiết của BitLocker (khôi phục, smart card…): chủ yếu chống mất máy vật lý'
+      level1: false
+      title_vi: ''
+    '15934':
+      rule: CISW-289
+      cis: 18.10.10.1.5
+      severity: low
+      attack:
+      - T1068
+      severity_source: 'Tuỳ chọn chi tiết của BitLocker (khôi phục, smart card…): chủ yếu chống mất máy vật lý'
+      level1: false
+      title_vi: ''
+    '15935':
+      rule: CISW-290
+      cis: 18.10.10.1.10
+      severity: low
+      attack:
+      - T1068
+      severity_source: 'Tuỳ chọn chi tiết của BitLocker (khôi phục, smart card…): chủ yếu chống mất máy vật lý'
+      level1: false
+      title_vi: ''
+    '15936':
+      rule: CISW-291
+      cis: 18.10.10.1.11
+      severity: low
+      attack:
+      - T1068
+      severity_source: 'Tuỳ chọn chi tiết của BitLocker (khôi phục, smart card…): chủ yếu chống mất máy vật lý'
+      level1: false
+      title_vi: ''
+    '15937':
+      rule: CISW-292
+      cis: 18.10.10.1.12
+      severity: low
+      attack:
+      - T1068
+      severity_source: 'Tuỳ chọn chi tiết của BitLocker (khôi phục, smart card…): chủ yếu chống mất máy vật lý'
+      level1: false
+      title_vi: ''
+    '15938':
+      rule: CISW-293
+      cis: 18.10.10.1.13
+      severity: low
+      attack:
+      - T1068
+      severity_source: 'Tuỳ chọn chi tiết của BitLocker (khôi phục, smart card…): chủ yếu chống mất máy vật lý'
+      level1: false
+      title_vi: ''
+    '15939':
+      rule: CISW-294
+      cis: 18.10.10.2.1
+      severity: low
+      attack:
+      - T1068
+      severity_source: 'Tuỳ chọn chi tiết của BitLocker (khôi phục, smart card…): chủ yếu chống mất máy vật lý'
+      level1: false
+      title_vi: ''
+    '15940':
+      rule: CISW-295
+      cis: 18.10.10.2.2
+      severity: low
+      attack:
+      - T1068
+      severity_source: 'Tuỳ chọn chi tiết của BitLocker (khôi phục, smart card…): chủ yếu chống mất máy vật lý'
+      level1: false
+      title_vi: ''
+    '15941':
+      rule: CISW-296
+      cis: 18.10.10.2.3
+      severity: low
+      attack:
+      - T1068
+      severity_source: 'Tuỳ chọn chi tiết của BitLocker (khôi phục, smart card…): chủ yếu chống mất máy vật lý'
+      level1: false
+      title_vi: ''
+    '15942':
+      rule: CISW-297
+      cis: 18.10.10.2.4
+      severity: low
+      attack:
+      - T1068
+      severity_source: 'Tuỳ chọn chi tiết của BitLocker (khôi phục, smart card…): chủ yếu chống mất máy vật lý'
+      level1: false
+      title_vi: ''
+    '15943':
+      rule: CISW-298
+      cis: 18.10.10.2.11
+      severity: low
+      attack:
+      - T1068
+      severity_source: 'Tuỳ chọn chi tiết của BitLocker (khôi phục, smart card…): chủ yếu chống mất máy vật lý'
+      level1: false
+      title_vi: ''
+    '15944':
+      rule: CISW-299
+      cis: 18.10.10.2.12
+      severity: low
+      attack:
+      - T1068
+      severity_source: 'Tuỳ chọn chi tiết của BitLocker (khôi phục, smart card…): chủ yếu chống mất máy vật lý'
+      level1: false
+      title_vi: ''
+    '15945':
+      rule: CISW-300
+      cis: 18.10.10.2.13
+      severity: medium
+      attack:
+      - T1068
+      severity_source: 'Xác thực trước khi khởi động: bảo vệ dữ liệu khi mất máy'
+      level1: false
+      title_vi: ''
+    '15946':
+      rule: CISW-301
+      cis: 18.10.10.2.14
+      severity: low
+      attack:
+      - T1068
+      severity_source: 'Tuỳ chọn chi tiết của BitLocker (khôi phục, smart card…): chủ yếu chống mất máy vật lý'
+      level1: false
+      title_vi: ''
+    '15947':
+      rule: CISW-302
+      cis: 18.10.10.3.1
+      severity: low
+      attack:
+      - T1068
+      severity_source: 'Tuỳ chọn chi tiết của BitLocker (khôi phục, smart card…): chủ yếu chống mất máy vật lý'
+      level1: false
+      title_vi: ''
+    '15948':
+      rule: CISW-303
+      cis: 18.10.10.3.2
+      severity: low
+      attack:
+      - T1068
+      severity_source: 'Tuỳ chọn chi tiết của BitLocker (khôi phục, smart card…): chủ yếu chống mất máy vật lý'
+      level1: false
+      title_vi: ''
+    '15949':
+      rule: CISW-304
+      cis: 18.10.10.3.3
+      severity: low
+      attack:
+      - T1068
+      severity_source: 'Tuỳ chọn chi tiết của BitLocker (khôi phục, smart card…): chủ yếu chống mất máy vật lý'
+      level1: false
+      title_vi: ''
+    '15950':
+      rule: CISW-305
+      cis: 18.10.10.3.5
+      severity: low
+      attack:
+      - T1068
+      severity_source: 'Tuỳ chọn chi tiết của BitLocker (khôi phục, smart card…): chủ yếu chống mất máy vật lý'
+      level1: false
+      title_vi: ''
+    '15951':
+      rule: CISW-306
+      cis: 18.10.10.3.10
+      severity: low
+      attack:
+      - T1068
+      severity_source: 'Tuỳ chọn chi tiết của BitLocker (khôi phục, smart card…): chủ yếu chống mất máy vật lý'
+      level1: false
+      title_vi: ''
+    '15952':
+      rule: CISW-307
+      cis: 18.10.10.3.11
+      severity: low
+      attack:
+      - T1068
+      severity_source: 'Tuỳ chọn chi tiết của BitLocker (khôi phục, smart card…): chủ yếu chống mất máy vật lý'
+      level1: false
+      title_vi: ''
+    '15953':
+      rule: CISW-308
+      cis: 18.10.10.3.12
+      severity: low
+      attack:
+      - T1068
+      severity_source: 'Tuỳ chọn chi tiết của BitLocker (khôi phục, smart card…): chủ yếu chống mất máy vật lý'
+      level1: false
+      title_vi: ''
+    '15954':
+      rule: CISW-309
+      cis: 18.10.10.3.13
+      severity: low
+      attack:
+      - T1068
+      severity_source: 'Tuỳ chọn chi tiết của BitLocker (khôi phục, smart card…): chủ yếu chống mất máy vật lý'
+      level1: false
+      title_vi: ''
+    '15955':
+      rule: CISW-310
+      cis: 18.10.10.3.14
+      severity: medium
+      attack:
+      - T1068
+      severity_source: 'Chặn ghi ra USB không mã hoá: chống rò rỉ dữ liệu'
+      level1: false
+      title_vi: ''
+    '15956':
+      rule: CISW-311
+      cis: 18.10.10.4
+      severity: low
+      attack:
+      - T1068
+      severity_source: 'Tuỳ chọn chi tiết của BitLocker (khôi phục, smart card…): chủ yếu chống mất máy vật lý'
+      level1: false
+      title_vi: ''
+    '15786':
+      rule: CISW-312
+      cis: 18.10.11.1
+      severity: low
+      attack:
+      - T1068
+      severity_source: 'Thiết lập hardening bổ sung (Level 2/BitLocker/NG), tác động gián tiếp'
+      level1: false
+      title_vi: ''
+    '15787':
+      rule: CISW-313
+      cis: 18.10.13.1
+      severity: low
+      attack:
+      - T1068
+      severity_source: file nhóm
+      level1: true
+      title_vi: Chính sách 'Turn off cloud consumer account state content' đặt là 'Enabled'
+    '15788':
+      rule: CISW-314
+      cis: 18.10.13.2
+      severity: low
+      attack:
+      - T1068
+      severity_source: 'Quyền riêng tư/giao tiếp với dịch vụ Microsoft; rủi ro an ninh thấp'
+      level1: false
+      title_vi: ''
+    '15789':
+      rule: CISW-315
+      cis: 18.10.13.3
+      severity: low
+      attack:
+      - T1068
+      severity_source: file nhóm
+      level1: true
+      title_vi: Chính sách 'Turn off Microsoft consumer experiences' đặt là 'Enabled'
+    '15790':
+      rule: CISW-316
+      cis: 18.10.14.1
+      severity: medium
+      attack:
+      - T1068
+      severity_source: file nhóm
+      level1: true
+      title_vi: 'Chính sách ''Require pin for pairing'' đặt là ''Enabled: First Time or Enabled: Always'''
+    '15791':
+      rule: CISW-317
+      cis: 18.10.15.1
+      severity: low
+      attack:
+      - T1068
+      severity_source: file nhóm
+      level1: true
+      title_vi: Chính sách 'Do not display the password reveal button' đặt là 'Enabled'
+    '15792':
+      rule: CISW-318
+      cis: 18.10.15.2
+      severity: medium
+      attack:
+      - T1068
+      severity_source: file nhóm
+      level1: true
+      title_vi: Chính sách 'Enumerate administrator accounts on elevation' đặt là 'Disabled'
+    '15793':
+      rule: CISW-319
+      cis: 18.10.15.3
+      severity: medium
+      attack:
+      - T1068
+      severity_source: file nhóm
+      level1: true
+      title_vi: Chính sách 'Prevent the use of security questions for local accounts' đặt là 'Enabled'
+    '15794':
+      rule: CISW-320
+      cis: 18.10.16.1
+      severity: medium
+      attack:
+      - T1068
+      severity_source: file nhóm
+      level1: true
+      title_vi: 'Chính sách ''Allow Diagnostic Data'' đặt là ''Enabled: Diagnostic data off (not recommended) or Enabled: Send required diagnostic data'''
+    '15796':
+      rule: CISW-321
+      cis: 18.10.16.3
+      severity: medium
+      attack:
+      - T1068
+      severity_source: file nhóm
+      level1: true
+      title_vi: Chính sách 'Disable OneSettings Downloads' đặt là 'Enabled'
+    '15797':
+      rule: CISW-322
+      cis: 18.10.16.4
+      severity: low
+      attack:
+      - T1068
+      severity_source: file nhóm
+      level1: true
+      title_vi: Chính sách 'Do not show feedback notifications' đặt là 'Enabled'
+    '15798':
+      rule: CISW-323
+      cis: 18.10.16.5
+      severity: medium
+      attack:
+      - T1068
+      severity_source: file nhóm
+      level1: true
+      title_vi: Chính sách 'Enable OneSettings Auditing' đặt là 'Enabled'
+    '15799':
+      rule: CISW-324
+      cis: 18.10.16.6
+      severity: medium
+      attack:
+      - T1068
+      severity_source: file nhóm
+      level1: true
+      title_vi: Chính sách 'Limit Diagnostic Log Collection' đặt là 'Enabled'
+    '15800':
+      rule: CISW-325
+      cis: 18.10.16.7
+      severity: medium
+      attack:
+      - T1068
+      severity_source: file nhóm
+      level1: true
+      title_vi: Chính sách 'Limit Dump Collection' đặt là 'Enabled'
+    '15801':
+      rule: CISW-326
+      cis: 18.10.16.8
+      severity: medium
+      attack:
+      - T1068
+      severity_source: file nhóm
+      level1: true
+      title_vi: Chính sách 'Toggle user control over Insider builds' đặt là 'Disabled'
+    '15802':
+      rule: CISW-327
+      cis: 18.10.17.1
+      severity: medium
+      attack:
+      - T1068
+      severity_source: file nhóm
+      level1: true
+      title_vi: 'Chính sách ''Download Mode'' đặt là ''khác Enabled: Internet'''
+    '15957':
+      rule: CISW-328
+      cis: 18.10.18.1
+      severity: medium
+      attack:
+      - T1068
+      severity_source: 'App Installer (ms-appinstaller) từng bị lạm dụng phát tán mã độc'
+      level1: false
+      title_vi: ''
+    '15958':
+      rule: CISW-329
+      cis: 18.10.18.2
+      severity: medium
+      attack:
+      - T1134
+      severity_source: file nhóm
+      level1: true
+      title_vi: Chính sách 'Enable App Installer Experimental Features' đặt là 'Disabled'
+    '15959':
+      rule: CISW-330
+      cis: 18.10.18.3
+      severity: medium
+      attack:
+      - T1134
+      severity_source: file nhóm
+      level1: true
+      title_vi: Chính sách 'Enable App Installer Hash Override' đặt là 'Disabled'
+    '15960':
+      rule: CISW-331
+      cis: 18.10.18.6
+      severity: medium
+      attack:
+      - T1134
+      severity_source: file nhóm
+      level1: true
+      title_vi: Chính sách 'Enable App Installer ms-appinstaller protocol' đặt là 'Disabled'
+    '15803':
+      rule: CISW-332
+      cis: 18.10.26.1.1
+      severity: medium
+      attack:
+      - T1685.001
+      severity_source: file nhóm
+      level1: true
+      title_vi: 'Chính sách ''Application: Control Event Log behavior when the log file reaches its maximum size'' đặt là ''Disabled'''
+    '15804':
+      rule: CISW-333
+      cis: 18.10.26.1.2
+      severity: low
+      attack:
+      - T1685.001
+      severity_source: file nhóm
+      level1: true
+      title_vi: 'Chính sách ''Application: Specify the maximum log file size (KB)'' đặt là ''Enabled: 32,768 or greater'''
+    '15805':
+      rule: CISW-334
+      cis: 18.10.26.2.1
+      severity: medium
+      attack:
+      - T1685.001
+      severity_source: file nhóm
+      level1: true
+      title_vi: 'Chính sách ''Security: Control Event Log behavior when the log file reaches its maximum size'' đặt là ''Disabled'''
+    '15806':
+      rule: CISW-335
+      cis: 18.10.26.2.2
+      severity: low
+      attack:
+      - T1685.001
+      severity_source: file nhóm
+      level1: true
+      title_vi: 'Chính sách ''Security: Specify the maximum log file size (KB)'' đặt là ''Enabled: 196,608 or greater'''
+    '15807':
+      rule: CISW-336
+      cis: 18.10.26.3.1
+      severity: medium
+      attack:
+      - T1685.001
+      severity_source: file nhóm
+      level1: true
+      title_vi: 'Chính sách ''Setup: Control Event Log behavior when the log file reaches its maximum size'' đặt là ''Disabled'''
+    '15808':
+      rule: CISW-337
+      cis: 18.10.26.3.2
+      severity: low
+      attack:
+      - T1685.001
+      severity_source: file nhóm
+      level1: true
+      title_vi: 'Chính sách ''Setup: Specify the maximum log file size (KB)'' đặt là ''Enabled: 32,768 or greater'''
+    '15809':
+      rule: CISW-338
+      cis: 18.10.26.4.1
+      severity: medium
+      attack:
+      - T1685.001
+      severity_source: file nhóm
+      level1: true
+      title_vi: 'Chính sách ''System: Control Event Log behavior when the log file reaches its maximum size'' đặt là ''Disabled'''
+    '15810':
+      rule: CISW-339
+      cis: 18.10.26.4.2
+      severity: low
+      attack:
+      - T1685.001
+      severity_source: file nhóm
+      level1: true
+      title_vi: 'Chính sách ''System: Specify the maximum log file size (KB)'' đặt là ''Enabled: 32,768 or greater'''
+    '15811':
+      rule: CISW-340
+      cis: 18.10.29.2
+      severity: medium
+      attack:
+      - T1068
+      severity_source: file nhóm
+      level1: true
+      title_vi: Chính sách 'Turn off Data Execution Prevention for Explorer' đặt là 'Disabled'
+    '15812':
+      rule: CISW-341
+      cis: 18.10.29.4
+      severity: medium
+      attack:
+      - T1068
+      severity_source: file nhóm
+      level1: true
+      title_vi: Chính sách 'Turn off heap termination on corruption' đặt là 'Disabled'
+    '15813':
+      rule: CISW-342
+      cis: 18.10.29.5
+      severity: medium
+      attack:
+      - T1068
+      severity_source: file nhóm
+      level1: true
+      title_vi: Chính sách 'Turn off shell protocol protected mode' đặt là 'Disabled'
+    '15815':
+      rule: CISW-343
+      cis: 18.10.37.1
+      severity: low
+      attack:
+      - T1068
+      severity_source: 'Quyền riêng tư/giao tiếp với dịch vụ Microsoft; rủi ro an ninh thấp'
+      level1: false
+      title_vi: ''
+    '15816':
+      rule: CISW-344
+      cis: 18.10.41.1
+      severity: low
+      attack:
+      - T1068
+      severity_source: 'Quyền riêng tư/giao tiếp với dịch vụ Microsoft; rủi ro an ninh thấp'
+      level1: false
+      title_vi: ''
+    '15817':
+      rule: CISW-345
+      cis: 18.10.42.1
+      severity: medium
+      attack:
+      - T1068
+      severity_source: file nhóm
+      level1: true
+      title_vi: Chính sách 'Block all consumer Microsoft account user authentication' đặt là 'Enabled'
+    '15818':
+      rule: CISW-346
+      cis: 18.10.43.5.1
+      severity: medium
+      attack:
+      - T1068
+      severity_source: file nhóm
+      level1: true
+      title_vi: Chính sách 'Configure local setting override for reporting to Microsoft MAPS' đặt là 'Disabled'
+    '15819':
+      rule: CISW-347
+      cis: 18.10.43.5.2
+      severity: low
+      attack:
+      - T1068
+      severity_source: 'Quyền riêng tư/giao tiếp với dịch vụ Microsoft; rủi ro an ninh thấp'
+      level1: false
+      title_vi: ''
+    '15820':
+      rule: CISW-348
+      cis: 18.10.43.6.1.1
+      severity: high
+      attack:
+      - T1068
+      severity_source: file nhóm
+      level1: true
+      title_vi: Chính sách 'Configure Attack Surface Reduction rules' đặt là 'Enabled'
+    '15821':
+      rule: CISW-349
+      cis: 18.10.43.6.1.2
+      severity: high
+      attack:
+      - T1068
+      severity_source: file nhóm
+      level1: true
+      title_vi: 'Chính sách ''Configure Attack Surface Reduction rules: Set the state for each ASR rule'' cấu hình theo CIS'
+    '15822':
+      rule: CISW-350
+      cis: 18.10.43.6.3.1
+      severity: medium
+      attack:
+      - T1068
+      severity_source: file nhóm
+      level1: true
+      title_vi: 'Chính sách ''Prevent users and apps from accessing dangerous websites'' đặt là ''Enabled: Block'''
+    '15823':
+      rule: CISW-351
+      cis: 18.10.43.7.1
+      severity: medium
+      attack:
+      - T1068
+      severity_source: file nhóm
+      level1: true
+      title_vi: Chính sách 'Enable file hash computation feature' đặt là 'Enabled'
+    '15824':
+      rule: CISW-352
+      cis: 18.10.43.10.2
+      severity: medium
+      attack:
+      - T1068
+      severity_source: file nhóm
+      level1: true
+      title_vi: Chính sách 'Scan all downloaded files and attachments' đặt là 'Enabled'
+    '15825':
+      rule: CISW-353
+      cis: 18.10.43.10.3
+      severity: medium
+      attack:
+      - T1068
+      severity_source: file nhóm
+      level1: true
+      title_vi: Chính sách 'Turn off real-time protection' đặt là 'Disabled'
+    '15826':
+      rule: CISW-354
+      cis: 18.10.43.10.4
+      severity: high
+      attack:
+      - T1068
+      severity_source: file nhóm
+      level1: true
+      title_vi: Chính sách 'Turn on behavior monitoring' đặt là 'Enabled'
+    '15827':
+      rule: CISW-355
+      cis: 18.10.43.10.5
+      severity: medium
+      attack:
+      - T1068
+      severity_source: file nhóm
+      level1: true
+      title_vi: Chính sách 'Turn on script scanning' đặt là 'Enabled'
+    '15828':
+      rule: CISW-356
+      cis: 18.10.43.12.1
+      severity: low
+      attack:
+      - T1068
+      severity_source: 'Quyền riêng tư/giao tiếp với dịch vụ Microsoft; rủi ro an ninh thấp'
+      level1: false
+      title_vi: ''
+    '15961':
+      rule: CISW-357
+      cis: 18.10.43.13.2
+      severity: medium
+      attack:
+      - T1068
+      severity_source: file nhóm
+      level1: true
+      title_vi: Chính sách 'Scan packed executables' đặt là 'Enabled'
+    '15829':
+      rule: CISW-358
+      cis: 18.10.43.13.3
+      severity: medium
+      attack:
+      - T1068
+      severity_source: file nhóm
+      level1: true
+      title_vi: Chính sách 'Scan removable drives' đặt là 'Enabled'
+    '15830':
+      rule: CISW-359
+      cis: 18.10.43.13.5
+      severity: medium
+      attack:
+      - T1068
+      severity_source: file nhóm
+      level1: true
+      title_vi: Chính sách 'Turn on e-mail scanning' đặt là 'Enabled'
+    '15831':
+      rule: CISW-360
+      cis: 18.10.43.16
+      severity: medium
+      attack:
+      - T1068
+      severity_source: file nhóm
+      level1: true
+      title_vi: 'Chính sách ''Configure detection for potentially unwanted applications'' đặt là ''Enabled: Block'''
+    '15962':
+      rule: CISW-361
+      cis: 18.10.44.1
+      severity: low
+      attack:
+      - T1068
+      severity_source: 'Thiết lập hardening bổ sung (Level 2/BitLocker/NG), tác động gián tiếp'
+      level1: false
+      title_vi: ''
+    '15963':
+      rule: CISW-362
+      cis: 18.10.44.2
+      severity: low
+      attack:
+      - T1068
+      severity_source: 'Thiết lập hardening bổ sung (Level 2/BitLocker/NG), tác động gián tiếp'
+      level1: false
+      title_vi: ''
+    '15964':
+      rule: CISW-363
+      cis: 18.10.44.3
+      severity: low
+      attack:
+      - T1068
+      severity_source: 'Thiết lập hardening bổ sung (Level 2/BitLocker/NG), tác động gián tiếp'
+      level1: false
+      title_vi: ''
+    '15965':
+      rule: CISW-364
+      cis: 18.10.44.4
+      severity: low
+      attack:
+      - T1068
+      severity_source: 'Thiết lập hardening bổ sung (Level 2/BitLocker/NG), tác động gián tiếp'
+      level1: false
+      title_vi: ''
+    '15966':
+      rule: CISW-365
+      cis: 18.10.44.6
+      severity: low
+      attack:
+      - T1068
+      severity_source: 'Thiết lập hardening bổ sung (Level 2/BitLocker/NG), tác động gián tiếp'
+      level1: false
+      title_vi: ''
+    '15833':
+      rule: CISW-366
+      cis: 18.10.50.1
+      severity: low
+      attack:
+      - T1068
+      severity_source: 'Quyền riêng tư/giao tiếp với dịch vụ Microsoft; rủi ro an ninh thấp'
+      level1: false
+      title_vi: ''
+    '15834':
+      rule: CISW-367
+      cis: 18.10.51.1
+      severity: low
+      attack:
+      - T1068
+      severity_source: file nhóm
+      level1: true
+      title_vi: Chính sách 'Prevent the usage of OneDrive for file storage' đặt là 'Enabled'
+    '15835':
+      rule: CISW-368
+      cis: 18.10.56.1
+      severity: low
+      attack:
+      - T1068
+      severity_source: 'Quyền riêng tư/giao tiếp với dịch vụ Microsoft; rủi ro an ninh thấp'
+      level1: false
+      title_vi: ''
+    '15836':
+      rule: CISW-369
+      cis: 18.10.57.2.2
+      severity: medium
+      attack:
+      - T1021.002
+      - T1557
+      severity_source: file nhóm
+      level1: true
+      title_vi: Chính sách 'Do not allow passwords to be saved' đặt là 'Enabled'
+    '15837':
+      rule: CISW-370
+      cis: 18.10.57.3.2.1
+      severity: medium
+      attack:
+      - T1068
+      severity_source: 'Cho phép kết nối RDP: điểm vào từ xa'
+      level1: false
+      title_vi: ''
+    '15838':
+      rule: CISW-371
+      cis: 18.10.57.3.3.1
+      severity: low
+      attack:
+      - T1068
+      severity_source: 'Thiết lập hardening bổ sung (Level 2/BitLocker/NG), tác động gián tiếp'
+      level1: false
+      title_vi: ''
+    '15839':
+      rule: CISW-372
+      cis: 18.10.57.3.3.2
+      severity: low
+      attack:
+      - T1068
+      severity_source: 'Thiết lập hardening bổ sung (Level 2/BitLocker/NG), tác động gián tiếp'
+      level1: false
+      title_vi: ''
+    '15840':
+      rule: CISW-373
+      cis: 18.10.57.3.3.3
+      severity: medium
+      attack:
+      - T1021.002
+      - T1557
+      severity_source: file nhóm
+      level1: true
+      title_vi: Chính sách 'Do not allow drive redirection' đặt là 'Enabled'
+    '15841':
+      rule: CISW-374
+      cis: 18.10.57.3.3.4
+      severity: low
+      attack:
+      - T1068
+      severity_source: 'Thiết lập hardening bổ sung (Level 2/BitLocker/NG), tác động gián tiếp'
+      level1: false
+      title_vi: ''
+    '15842':
+      rule: CISW-375
+      cis: 18.10.57.3.3.5
+      severity: low
+      attack:
+      - T1068
+      severity_source: 'Thiết lập hardening bổ sung (Level 2/BitLocker/NG), tác động gián tiếp'
+      level1: false
+      title_vi: ''
+    '15843':
+      rule: CISW-376
+      cis: 18.10.57.3.3.6
+      severity: low
+      attack:
+      - T1068
+      severity_source: 'Thiết lập hardening bổ sung (Level 2/BitLocker/NG), tác động gián tiếp'
+      level1: false
+      title_vi: ''
+    '15967':
+      rule: CISW-377
+      cis: 18.10.57.3.3.7
+      severity: low
+      attack:
+      - T1068
+      severity_source: 'Thiết lập hardening bổ sung (Level 2/BitLocker/NG), tác động gián tiếp'
+      level1: false
+      title_vi: ''
+    '15844':
+      rule: CISW-378
+      cis: 18.10.57.3.9.1
+      severity: medium
+      attack:
+      - T1021.002
+      - T1557
+      severity_source: file nhóm
+      level1: true
+      title_vi: Chính sách 'Always prompt for password upon connection' đặt là 'Enabled'
+    '15845':
+      rule: CISW-379
+      cis: 18.10.57.3.9.2
+      severity: high
+      attack:
+      - T1021.002
+      - T1557
+      severity_source: file nhóm
+      level1: true
+      title_vi: Chính sách 'Require secure RPC communication' đặt là 'Enabled'
+    '15846':
+      rule: CISW-380
+      cis: 18.10.57.3.9.3
+      severity: medium
+      attack:
+      - T1021.002
+      - T1557
+      severity_source: file nhóm
+      level1: true
+      title_vi: 'Chính sách ''Require use of specific security layer for remote (RDP) connections'' đặt là ''Enabled: SSL'''
+    '15847':
+      rule: CISW-381
+      cis: 18.10.57.3.9.4
+      severity: medium
+      attack:
+      - T1021.002
+      - T1557
+      severity_source: file nhóm
+      level1: true
+      title_vi: Chính sách 'Require user authentication for remote connections by using Network Level Authentication' đặt là 'Enabled'
+    '15848':
+      rule: CISW-382
+      cis: 18.10.57.3.9.5
+      severity: medium
+      attack:
+      - T1021.002
+      - T1557
+      severity_source: file nhóm
+      level1: true
+      title_vi: 'Chính sách ''Set client connection encryption level'' đặt là ''Enabled: High Level'''
+    '15849':
+      rule: CISW-383
+      cis: 18.10.57.3.10.1
+      severity: low
+      attack:
+      - T1068
+      severity_source: 'Thiết lập hardening bổ sung (Level 2/BitLocker/NG), tác động gián tiếp'
+      level1: false
+      title_vi: ''
+    '15850':
+      rule: CISW-384
+      cis: 18.10.57.3.10.2
+      severity: low
+      attack:
+      - T1068
+      severity_source: 'Thiết lập hardening bổ sung (Level 2/BitLocker/NG), tác động gián tiếp'
+      level1: false
+      title_vi: ''
+    '15851':
+      rule: CISW-385
+      cis: 18.10.57.3.11.1
+      severity: medium
+      attack:
+      - T1021.002
+      - T1557
+      severity_source: file nhóm
+      level1: true
+      title_vi: Chính sách 'Do not delete temp folders upon exit' đặt là 'Disabled'
+    '15852':
+      rule: CISW-386
+      cis: 18.10.58.1
+      severity: medium
+      attack:
+      - T1068
+      severity_source: file nhóm
+      level1: true
+      title_vi: Chính sách 'Prevent downloading of enclosures' đặt là 'Enabled'
+    '15853':
+      rule: CISW-387
+      cis: 18.10.59.2
+      severity: low
+      attack:
+      - T1068
+      severity_source: 'Quyền riêng tư/giao tiếp với dịch vụ Microsoft; rủi ro an ninh thấp'
+      level1: false
+      title_vi: ''
+    '15854':
+      rule: CISW-388
+      cis: 18.10.59.3
+      severity: low
+      attack:
+      - T1068
+      severity_source: file nhóm
+      level1: true
+      title_vi: Chính sách 'Allow Cortana' đặt là 'Disabled'
+    '15855':
+      rule: CISW-389
+      cis: 18.10.59.4
+      severity: low
+      attack:
+      - T1068
+      severity_source: file nhóm
+      level1: true
+      title_vi: Chính sách 'Allow Cortana above lock screen' đặt là 'Disabled'
+    '15856':
+      rule: CISW-390
+      cis: 18.10.59.5
+      severity: medium
+      attack:
+      - T1068
+      severity_source: file nhóm
+      level1: true
+      title_vi: Chính sách 'Allow indexing of encrypted files' đặt là 'Disabled'
+    '15857':
+      rule: CISW-391
+      cis: 18.10.59.6
+      severity: low
+      attack:
+      - T1068
+      severity_source: file nhóm
+      level1: true
+      title_vi: Chính sách 'Allow search and Cortana to use location' đặt là 'Disabled'
+    '15968':
+      rule: CISW-392
+      cis: 18.10.59.7
+      severity: low
+      attack:
+      - T1068
+      severity_source: 'Quyền riêng tư/giao tiếp với dịch vụ Microsoft; rủi ro an ninh thấp'
+      level1: false
+      title_vi: ''
+    '15858':
+      rule: CISW-393
+      cis: 18.10.63.1
+      severity: low
+      attack:
+      - T1068
+      severity_source: 'Quyền riêng tư/giao tiếp với dịch vụ Microsoft; rủi ro an ninh thấp'
+      level1: false
+      title_vi: ''
+    '15859':
+      rule: CISW-394
+      cis: 18.10.66.1
+      severity: low
+      attack:
+      - T1068
+      severity_source: 'Quyền riêng tư/giao tiếp với dịch vụ Microsoft; rủi ro an ninh thấp'
+      level1: false
+      title_vi: ''
+    '15861':
+      rule: CISW-395
+      cis: 18.10.66.2
+      severity: medium
+      attack:
+      - T1068
+      severity_source: file nhóm
+      level1: true
+      title_vi: Chính sách 'Turn off Automatic Download and Install of updates' đặt là 'Disabled'
+    '15862':
+      rule: CISW-396
+      cis: 18.10.66.3
+      severity: medium
+      attack:
+      - T1068
+      severity_source: file nhóm
+      level1: true
+      title_vi: Chính sách 'Turn off the offer to update to the latest version of Windows' đặt là 'Enabled'
+    '15863':
+      rule: CISW-397
+      cis: 18.10.66.4
+      severity: low
+      attack:
+      - T1068
+      severity_source: 'Quyền riêng tư/giao tiếp với dịch vụ Microsoft; rủi ro an ninh thấp'
+      level1: false
+      title_vi: ''
+    '15864':
+      rule: CISW-398
+      cis: 18.10.72.1
+      severity: medium
+      attack:
+      - T1068
+      severity_source: file nhóm
+      level1: true
+      title_vi: Chính sách 'Allow widgets' đặt là 'Disabled'
+    '15865':
+      rule: CISW-399
+      cis: 18.10.76.2.1
+      severity: medium
+      attack:
+      - T1068
+      severity_source: file nhóm
+      level1: true
+      title_vi: 'Chính sách ''Configure Windows Defender SmartScreen'' đặt là ''Enabled: Warn and prevent bypass'''
+    '15868':
+      rule: CISW-400
+      cis: 18.10.78.1
+      severity: low
+      attack:
+      - T1068
+      severity_source: file nhóm
+      level1: true
+      title_vi: Chính sách 'Enables or disables Windows Game Recording and Broadcasting' đặt là 'Disabled'
+    '15869':
+      rule: CISW-401
+      cis: 18.10.80.1
+      severity: low
+      attack:
+      - T1068
+      severity_source: 'Quyền riêng tư/giao tiếp với dịch vụ Microsoft; rủi ro an ninh thấp'
+      level1: false
+      title_vi: ''
+    '15969':
+      rule: CISW-402
+      cis: 18.10.80.2
+      severity: low
+      attack:
+      - T1068
+      severity_source: file nhóm
+      level1: true
+      title_vi: 'Chính sách ''Allow Windows Ink Workspace'' đặt là ''Enabled: On, but disallow access above lock or Enabled: Disabled'''
+    '15871':
+      rule: CISW-403
+      cis: 18.10.81.1
+      severity: medium
+      attack:
+      - T1134
+      severity_source: file nhóm
+      level1: true
+      title_vi: Chính sách 'Allow user control over installs' đặt là 'Disabled'
+    '15873':
+      rule: CISW-404
+      cis: 18.10.81.3
+      severity: medium
+      attack:
+      - T1068
+      severity_source: 'Tắt cảnh báo bảo mật khi cài script Windows Installer'
+      level1: false
+      title_vi: ''
+    '15874':
+      rule: CISW-405
+      cis: 18.10.82.2
+      severity: medium
+      attack:
+      - T1068
+      severity_source: file nhóm
+      level1: true
+      title_vi: Chính sách 'Sign-in and lock last interactive user automatically after a restart' đặt là 'Disabled'
+    '15875':
+      rule: CISW-406
+      cis: 18.10.87.1
+      severity: medium
+      attack:
+      - T1068
+      severity_source: 'Ghi log PowerShell: dấu vết then chốt để phát hiện tấn công'
+      level1: false
+      title_vi: ''
+    '15970':
+      rule: CISW-407
+      cis: 18.10.87.2
+      severity: medium
+      attack:
+      - T1068
+      severity_source: 'Ghi log PowerShell: dấu vết then chốt để phát hiện tấn công'
+      level1: false
+      title_vi: ''
+    '15879':
+      rule: CISW-408
+      cis: 18.10.89.1.3
+      severity: medium
+      attack:
+      - T1021.002
+      - T1557
+      severity_source: file nhóm
+      level1: true
+      title_vi: Chính sách 'Disallow Digest authentication' đặt là 'Enabled'
+    '15880':
+      rule: CISW-409
+      cis: 18.10.89.2.1
+      severity: high
+      attack:
+      - T1021.002
+      - T1557
+      severity_source: file nhóm
+      level1: true
+      title_vi: Chính sách 'Allow Basic authentication' đặt là 'Disabled'
+    '15881':
+      rule: CISW-410
+      cis: 18.10.89.2.2
+      severity: medium
+      attack:
+      - T1068
+      severity_source: 'WinRM: kênh thực thi lệnh từ xa'
+      level1: false
+      title_vi: ''
+    '15882':
+      rule: CISW-411
+      cis: 18.10.89.2.3
+      severity: high
+      attack:
+      - T1021.002
+      - T1557
+      severity_source: file nhóm
+      level1: true
+      title_vi: Chính sách 'Allow unencrypted traffic' đặt là 'Disabled'
+    '15883':
+      rule: CISW-412
+      cis: 18.10.89.2.4
+      severity: medium
+      attack:
+      - T1021.002
+      - T1557
+      severity_source: file nhóm
+      level1: true
+      title_vi: Chính sách 'Disallow WinRM from storing RunAs credentials' đặt là 'Enabled'
+    '15884':
+      rule: CISW-413
+      cis: 18.10.90.1
+      severity: medium
+      attack:
+      - T1068
+      severity_source: 'Remote Shell qua WinRM: thực thi lệnh từ xa'
+      level1: false
+      title_vi: ''
+    '15885':
+      rule: CISW-414
+      cis: 18.10.91.1
+      severity: medium
+      attack:
+      - T1068
+      severity_source: file nhóm
+      level1: true
+      title_vi: Chính sách 'Allow clipboard sharing with Windows Sandbox' đặt là 'Disabled'
+    '15886':
+      rule: CISW-415
+      cis: 18.10.91.2
+      severity: medium
+      attack:
+      - T1068
+      severity_source: file nhóm
+      level1: true
+      title_vi: Chính sách 'Allow networking in Windows Sandbox' đặt là 'Disabled'
+    '15887':
+      rule: CISW-416
+      cis: 18.10.92.2.1
+      severity: medium
+      attack:
+      - T1068
+      severity_source: file nhóm
+      level1: true
+      title_vi: Chính sách 'Prevent users from modifying settings' đặt là 'Enabled'
+    '15888':
+      rule: CISW-417
+      cis: 18.10.93.1.1
+      severity: medium
+      attack:
+      - T1068
+      severity_source: file nhóm
+      level1: true
+      title_vi: Chính sách 'No auto-restart with logged on users for scheduled automatic updates installations' đặt là 'Disabled'
+    '15889':
+      rule: CISW-418
+      cis: 18.10.93.2.1
+      severity: medium
+      attack:
+      - T1068
+      severity_source: file nhóm
+      level1: true
+      title_vi: Chính sách 'Configure Automatic Updates' đặt là 'Enabled'
+    '15890':
+      rule: CISW-419
+      cis: 18.10.93.2.2
+      severity: medium
+      attack:
+      - T1068
+      severity_source: file nhóm
+      level1: true
+      title_vi: 'Chính sách ''Configure Automatic Updates: Scheduled install day'' đặt là ''0 - Every day'''
+    '15971':
+      rule: CISW-420
+      cis: 18.10.93.2.3
+      severity: medium
+      attack:
+      - T1068
+      severity_source: file nhóm
+      level1: true
+      title_vi: Chính sách 'Remove access to “Pause updates” feature' đặt là 'Enabled'
+    '15892':
+      rule: CISW-421
+      cis: 18.10.93.4.1
+      severity: medium
+      attack:
+      - T1068
+      severity_source: file nhóm
+      level1: true
+      title_vi: Chính sách 'Manage preview builds' đặt là 'Disabled'
+    '15893':
+      rule: CISW-422
+      cis: 18.10.93.4.2
+      severity: medium
+      attack:
+      - T1068
+      severity_source: file nhóm
+      level1: true
+      title_vi: 'Chính sách ''Select when Preview Builds and Feature Updates are received'' đặt là ''Enabled: 180 or more days'''
+    '15894':
+      rule: CISW-423
+      cis: 18.10.93.4.3
+      severity: medium
+      attack:
+      - T1068
+      severity_source: file nhóm
+      level1: true
+      title_vi: 'Chính sách ''Select when Quality Updates are received'' đặt là ''Enabled: 0 days'''
+    '15872':
+      rule: CISW-424
+      cis: 19.7.44.1
+      severity: high
+      attack:
+      - T1078.003
+      severity_source: file nhóm
+      level1: true
+      title_vi: Chính sách 'Always install with elevated privileges' đặt là 'Disabled'

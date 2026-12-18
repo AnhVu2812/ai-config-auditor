@@ -1,0 +1,80 @@
+# Cấu hình so lệch trạng thái (src/secaudit/statedrift.py)
+
+# Tệp tự thay đổi trong vận hành bình thường: không coi là lệch.
+ignore:
+  - /etc/ld.so.cache
+  - /etc/adjtime
+  - /etc/*-                      # bản sao lưu tự động: passwd-, group-, shadow-, gshadow-, subuid-
+  - /etc/apparmor.d/cache/*
+  - /etc/lvm/archive/*
+  - /etc/lvm/backup/*
+  - /etc/ssl/certs/*
+  - /etc/ca-certificates.conf
+  - /etc/.updated
+  - /etc/machine-info
+  - /etc/cloud/instance*
+  - /etc/netplan/*.yaml.dpkg-*
+  - /etc/systemd/network/*.link.d/*
+  - /etc/apt/apt.conf.d/*periodic*
+
+ignore_perms:
+  - /var/log/*.[0-9]
+  - /var/log/*.gz
+  - /var/log/*.old
+
+# Mức độ của một thay đổi theo đường dẫn (mặc định: low).
+severity:
+  high:
+    - /etc/pam.d/*
+    - /etc/security/*
+    - /etc/sudoers
+    - /etc/sudoers.d/*
+    - /etc/ssh/sshd_config
+    - /etc/ssh/sshd_config.d/*
+    - /etc/passwd
+    - /etc/group
+    - /etc/shadow
+    - /etc/gshadow
+    - /etc/crontab
+    - /etc/cron.d/*
+    - /etc/cron.hourly/*
+    - /etc/cron.daily/*
+    - /etc/cron.weekly/*
+    - /etc/cron.monthly/*
+    - /etc/audit/*
+    - /etc/ld.so.preload
+    - /etc/ld.so.conf.d/*
+    - /etc/profile
+    - /etc/profile.d/*
+    - /etc/bash.bashrc
+    - /etc/environment
+    - /etc/systemd/system/*
+    - /etc/rc.local
+    - /etc/hosts.allow
+    - /etc/hosts.deny
+    - /etc/ufw/*
+  medium:
+    - /etc/default/*
+    - /etc/sysctl.conf
+    - /etc/sysctl.d/*
+    - /etc/modprobe.d/*
+    - /etc/login.defs
+    - /etc/aide/*
+    - /etc/rsyslog.conf
+    - /etc/rsyslog.d/*
+    - /etc/systemd/*.conf
+    - /etc/fstab
+    - /etc/ssh/*
+    - /etc/nginx/*
+    - /etc/postgresql/*
+    - /var/log/*
+    - /home/*
+    - /root
+    - /boot/grub/grub.cfg
+
+# So với máy chuẩn: khác biệt hợp lệ theo vai trò (khai báo tay, không tự học).
+golden_ignore:
+  all:
+    - /etc/group                 # thành viên nhóm khác nhau theo máy
+    - /etc/fstab                 # ổ đĩa riêng từng máy
+    - /etc/default/grub          # tham số khởi động phần cứng
